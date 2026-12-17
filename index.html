@@ -4407,6 +4407,19 @@ tr:last-child td{border:0}
  <div class="modalfoot"><button class="btn secondary" onclick="closeModal('buyoutModal')">Cancelar</button><button class="btn gold" onclick="confirmBuyout()">Pagar Multa Agora</button></div>
 </div></div>
 
+<!-- MODAL: DISPENSA DE JOGADOR -->
+<div class="modalbg" id="dismissPlayerModal"><div class="modal"><h3>✂️ Dispensar Jogador</h3><input type="hidden" id="dpPlayerId"><input type="hidden" id="dpClubId">
+ <p class="sub" id="dpPlayerDesc" style="margin-top:0"></p>
+ <div class="card" style="background:rgba(5,9,18,0.85);margin-bottom:10px">
+  <div class="sub">O clube recebe 60% do valor de mercado. Os 40% restantes são descontados como custo da dispensa.</div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Valor de mercado</span><b id="dpMarketValue"></b></div>
+  <div style="display:flex;justify-content:space-between;margin-top:6px"><span>Valor recebido (60%)</span><strong id="dpPayout" class="green"></strong></div>
+  <div style="display:flex;justify-content:space-between;margin-top:6px"><span>Limite por clube nesta janela</span><b id="dpLimit"></b></div>
+ </div>
+ <p class="sub">A dispensa é definitiva: o jogador ficará livre no mercado. Cada clube pode dispensar no máximo 2 jogadores por janela aberta.</p>
+ <div class="modalfoot"><button class="btn secondary" onclick="closeModal('dismissPlayerModal')">Cancelar</button><button class="btn danger" onclick="confirmDismissPlayer()">Confirmar Dispensa</button></div>
+</div></div>
+
 <!-- MODAL: PROPOR NEGÓCIO (TROCA OU JOGADOR + DINHEIRO) -->
 <div class="modalbg" id="offerModal"><div class="modal"><h3>⇄ Propor Contratação / Troca</h3>
  <p class="sub" style="margin-top:0">Para Compra Imediata pela multa integral sem negociação, use o botão dourado <b>Pagar Multa</b> direto no card do atleta.</p>
@@ -4571,7 +4584,7 @@ const SUPABASE_URL = 'https://wfglcfljgiguidaoolul.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmZ2xjZmxqZ2lndWlkYW9vbHVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDI1MDQsImV4cCI6MjExMDQxODUwNH0.O8nalwwGH5icfE--VTq3JQtRPtmptqL9opdxMsCwyHU';
 
 let sb = null, user = null, league = null, membership = null, season = null;
-let clubs = [], players = [], matches = [], matchEvents = [], transfers = [], proposals = [], ledger = [], seasons = [], members = [], news = [], sponsors = [], channels = [];
+let clubs = [], players = [], matches = [], matchEvents = [], transfers = [], proposals = [], ledger = [], seasons = [], members = [], news = [], sponsors = [], dismissals = [], channels = [];
 let authMode = 'login';
 let reloadTimer = null;
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -4795,7 +4808,8 @@ async function loadAll(){
     sb.from('league_members').select('role,user_id,profiles(email)').eq('league_id', id),
     sb.from('league_news').select('*').eq('league_id', id).neq('category', 'SISTEMA').order('created_at', { ascending: false }).limit(500),
     sb.from('league_sponsors').select('*').eq('league_id', id).order('created_at', { ascending: false }),
-    sb.from('league_news').select('*').eq('league_id', id).eq('category', 'SISTEMA').order('created_at', { ascending: false })
+    sb.from('league_news').select('*').eq('league_id', id).eq('category', 'SISTEMA').order('created_at', { ascending: false }),
+    sb.from('player_dismissals').select('*').eq('league_id', id)
   ]);
   for(let i = 0; i < q.length; i++){
     if(q[i].error){ console.warn('Falha ao carregar dados da liga:', q[i].error); toast('Falha ao carregar dados: ' + q[i].error.message); }
@@ -4813,6 +4827,7 @@ async function loadAll(){
   members = q[9].data || [];
   news = [...(q[10].data || []), ...(q[12].data || [])].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
   sponsors = q[11].data || [];
+  dismissals = q[13].data || [];
   applyCustomMediaOverrides();
   render();
   $('noLeague').classList.add('hidden');
@@ -4823,7 +4838,7 @@ async function loadAll(){
 
 function subscribe(){
   if(channels.length) return;
-  ['clubs','players','matches','match_events','transfers','transfer_proposals','ledger_entries','seasons','league_news','league_sponsors','leagues'].forEach(table => {
+  ['clubs','players','matches','match_events','transfers','transfer_proposals','ledger_entries','seasons','league_news','league_sponsors','leagues','player_dismissals'].forEach(table => {
     const filter = table === 'leagues' ? 'id=eq.' + league.id : 'league_id=eq.' + league.id;
     const ch = sb.channel('rt-' + table + '-' + league.id).on('postgres_changes', { event: '*', schema: 'public', table, filter }, () => { clearTimeout(reloadTimer); reloadTimer = setTimeout(() => loadAll(), 350); }).subscribe();
     channels.push(ch);
@@ -5731,8 +5746,10 @@ function render(){
         ${canShield ? `<button class="btn secondary sm" style="flex:1" onclick="openShieldModal('${p.id}')">🛡️ Blindar (1:4)</button>` : ''}
         ${canBuyOrNegotiate ? `<button class="btn gold sm" style="flex:1" onclick="openBuyoutModal('${p.id}')">⚡ Pagar Multa</button>` : ''}
         ${canBuyOrNegotiate && p.club_id && transferOpen ? `<button class="btn secondary sm" style="flex:1" onclick="openOfferModal('${p.id}')">⇄ Negociar</button>` : ''}
+        ${p.club_id && canManageClub(p.club_id) && transferOpen ? `<button class="btn danger sm" style="flex:1" onclick="openDismissPlayerModal('${p.id}')">✂️ Dispensar</button>` : ''}
         ${canEditPlayerPhoto(p) ? `<button class="btn secondary sm" onclick="openPlayerModal('${p.id}')" title="${isAdmin() ? 'Editar atleta' : 'Alterar foto do atleta'}">${isAdmin() ? '✏️' : '📷 Alterar Foto'}</button>` : ''}
       </div>
+      ${p.club_id && canManageClub(p.club_id) ? `<div class="sub" style="margin-top:7px">Dispensas nesta janela: <b>${dismissals.filter(d => d.club_id === p.club_id && d.window_id === league.transfer_window_id).length}/2</b></div>` : ''}
     </div>`;
   }).join('') || `<div class="empty">${(playerQuery || selectedClub !== 'ALL') ? 'Nenhum atleta encontrado para esse filtro.' : 'Nenhum atleta cadastrado.'}</div>`;
 
@@ -7792,10 +7809,45 @@ async function toggleTransferWindow(){
   if(!confirm(`Deseja ${action} a janela de transferências para TODOS os clubes?`)) return;
   const { error } = await sb.rpc('set_transfer_window', { p_league_id: league.id, p_is_open: nextOpen });
   if(error) return toast('Não foi possível alterar a janela: ' + error.message + '. Verifique se o SQL da janela de transferências já foi executado.');
-  league.transfer_window_open = nextOpen;
+  const { data: refreshedLeague, error: refreshError } = await sb.from('leagues').select('*').eq('id', league.id).single();
+  if(refreshError) return toast('Janela alterada, mas não foi possível atualizar os dados: ' + refreshError.message);
+  if(refreshedLeague) league = refreshedLeague;
   render();
   toast(nextOpen ? 'Janela de transferências aberta para todos os clubes.' : 'Janela de transferências fechada para todos os clubes.');
 }
+
+function openDismissPlayerModal(playerId){
+  if(!isTransferWindowOpen()) return toast('A janela de transferências está fechada. Não é possível dispensar jogadores.');
+  const p = players.find(x => x.id === playerId);
+  if(!p || !p.club_id) return toast('Este jogador não pertence a nenhum clube.');
+  if(!canManageClub(p.club_id)) return toast('Você não tem permissão para dispensar jogadores deste clube.');
+  const windowId = league?.transfer_window_id;
+  if(!windowId) return toast('A janela atual ainda não possui identificação. Execute o SQL atualizado de dispensas.');
+  const used = dismissals.filter(d => d.club_id === p.club_id && d.window_id === windowId).length;
+  if(used >= 2) return toast('Este clube já utilizou as 2 dispensas permitidas nesta janela.');
+  const marketValue = Math.max(0, Number(p.market_value) || 0);
+  const payout = Math.round(marketValue * 0.60);
+  $('dpPlayerId').value = p.id;
+  $('dpClubId').value = p.club_id;
+  $('dpPlayerDesc').innerHTML = `Deseja dispensar <b>${esc(p.name)}</b> do <b>${esc(clubs.find(c => c.id === p.club_id)?.name || 'clube')}</b>?`;
+  $('dpMarketValue').textContent = money(marketValue);
+  $('dpPayout').textContent = money(payout);
+  $('dpLimit').textContent = `${used}/2 utilizadas`;
+  openModal('dismissPlayerModal');
+}
+async function confirmDismissPlayer(){ return runLocked('dismissPlayer', async () => {
+  if(!isTransferWindowOpen()){ closeModal('dismissPlayerModal'); return toast('A janela de transferências está fechada. Dispensas bloqueadas.'); }
+  const playerId = $('dpPlayerId').value;
+  const clubId = $('dpClubId').value;
+  if(!playerId || !clubId) return toast('Jogador ou clube inválido.');
+  if(!canManageClub(clubId)) return toast('Você não tem permissão para dispensar jogadores deste clube.');
+  const { data, error } = await sb.rpc('dismiss_player', { p_league_id: league.id, p_season_id: season?.id || null, p_player_id: playerId, p_club_id: clubId });
+  if(error) return toast(error.message);
+  closeModal('dismissPlayerModal');
+  const received = Number(data?.amount_received ?? data?.[0]?.amount_received ?? 0);
+  toast(`Jogador dispensado! ${received ? `O clube recebeu ${money(received)}.` : 'Valor creditado ao caixa do clube.'}`);
+  await loadAll();
+}); }
 
 function openOfferModal(targetId){
   if(!isTransferWindowOpen()) return toast('A janela de transferências está fechada. Nenhum clube pode enviar propostas no momento.');
