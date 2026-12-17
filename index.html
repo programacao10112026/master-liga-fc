@@ -5716,7 +5716,7 @@ function render(){
     const salary = calcSalary(p.market_value);
     const ownedByMe = p.club_id && myClubIds().includes(p.club_id);
     const canShield = p.club_id && canManageClub(p.club_id);
-    const canBuyOrNegotiate = !ownedByMe && (myClubIds().length > 0 || (isAdmin() && clubs.length > 1));
+    const canBuyOrNegotiate = transferOpen && !ownedByMe && (myClubIds().length > 0 || (isAdmin() && clubs.length > 1));
     return `<div class="pcard ${p.overall >= 85 ? 'star' : ''}">
       <div class="prow">
         <div class="pmeta">${playerAvatar(p)}<div style="min-width:0"><b>${esc(p.name)}</b><span class="sub">${esc(p.position)} • ${esc(cl?.name || 'Mercado Livre')}</span></div></div>
@@ -7759,6 +7759,7 @@ async function confirmShield(){ return runLocked('shield', async () => {
 }); }
 
 function openBuyoutModal(playerId){
+  if(!isTransferWindowOpen()) return toast('A janela de transferências está fechada. Não é possível pagar multas ou contratar jogadores neste momento.');
   const p = players.find(x => x.id === playerId);
   if(!p) return;
   const myIds = myClubIds();
@@ -7773,6 +7774,7 @@ function openBuyoutModal(playerId){
   openModal('buyoutModal');
 }
 async function confirmBuyout(){ return runLocked('buyout', async () => {
+  if(!isTransferWindowOpen()){ closeModal('buyoutModal'); return toast('A janela de transferências está fechada. O pagamento de multas está bloqueado.'); }
   const pid = $('boPlayerId').value;
   const buyerId = $('boBuyerClub').value;
   const { error } = await sb.rpc('buyout_player', { p_league_id: league.id, p_season_id: season?.id || null, p_player_id: pid, p_buyer_club_id: buyerId });
