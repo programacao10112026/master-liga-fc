@@ -942,6 +942,8 @@ tr:last-child td{border:0}
 
 /* BANNER HORIZONTAL — JANELA DE TRANSFERÊNCIAS */
 .market-transfer-hero{
+  display:flex !important; visibility:visible !important; opacity:1 !important;
+  width:100%; box-sizing:border-box; z-index:1;
   --window-accent:#22c55e;
   position:relative;isolation:isolate;overflow:hidden;
   display:flex;align-items:center;justify-content:space-between;gap:18px;
@@ -1157,10 +1159,10 @@ tr:last-child td{border:0}
     <div id="marketTransferWindowBanner" class="market-transfer-hero is-open" role="status" aria-live="polite">
      <div class="market-transfer-copy">
       <div class="market-transfer-kicker">MASTER LIGA 2.0 • MERCADO DA BOLA</div>
-      <h2 class="market-transfer-title" id="marketTransferWindowTitle">JANELA ABERTA</h2>
+      <h2 class="market-transfer-title" id="marketTransferWindowTitle">MERCADO ABERTO</h2>
       <p class="market-transfer-desc" id="marketTransferWindowDescription">Negociações, propostas, dispensas e pagamentos de multas liberados para os clubes.</p>
      </div>
-     <div class="market-transfer-status"><span class="market-transfer-status-dot"></span><span id="marketTransferWindowStatus">TRANSFERÊNCIAS LIBERADAS</span></div>
+     <div class="market-transfer-status"><span class="market-transfer-status-dot"></span><span id="marketTransferWindowStatus">NEGOCIAÇÕES LIBERADAS</span></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px">
      <div class="searchbar" style="margin:0"><span>⌕</span><input id="playerSearch" type="search" placeholder="Buscar atleta por nome ou posição..." autocomplete="off" aria-label="Buscar atletas"></div>
@@ -5610,11 +5612,11 @@ function updateMarketTransferWindowBanner(isOpen){
   if(!banner) return;
   banner.classList.toggle('is-open', !!isOpen);
   banner.classList.toggle('is-closed', !isOpen);
-  $('marketTransferWindowTitle').textContent = isOpen ? 'JANELA ABERTA' : 'JANELA FECHADA';
+  $('marketTransferWindowTitle').textContent = isOpen ? 'MERCADO ABERTO' : 'MERCADO FECHADO';
   $('marketTransferWindowDescription').textContent = isOpen
     ? 'Negociações, propostas, dispensas e pagamentos de multas liberados para os clubes.'
     : 'Negociações, propostas, dispensas e pagamentos de multas estão temporariamente bloqueados.';
-  $('marketTransferWindowStatus').textContent = isOpen ? 'TRANSFERÊNCIAS LIBERADAS' : 'TRANSFERÊNCIAS BLOQUEADAS';
+  $('marketTransferWindowStatus').textContent = isOpen ? 'NEGOCIAÇÕES LIBERADAS' : 'NEGOCIAÇÕES BLOQUEADAS';
 }
 
 function render(){
