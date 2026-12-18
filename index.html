@@ -978,6 +978,25 @@ tr:last-child td{border:0}
  .market-transfer-status{align-self:flex-end;margin-top:-2px}
 }
 
+
+.dashboard-feature-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:12px;margin-bottom:14px}
+.dashboard-feature-main{background:radial-gradient(ellipse at 90% 10%,rgba(245,158,11,.16),transparent 48%),linear-gradient(145deg,rgba(16,185,129,.12),rgba(12,19,35,.96) 55%,rgba(245,158,11,.08));border-color:rgba(245,158,11,.3)}
+.dashboard-spotlight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.dashboard-metric{padding:13px;border-radius:13px;background:rgba(4,8,17,.62);border:1px solid rgba(255,255,255,.08)}
+.dashboard-metric small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.dashboard-metric b{display:block;font-size:22px;margin-top:5px}
+.dashboard-shortcuts{display:flex;gap:7px;flex-wrap:wrap}
+.match-event-line{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:9px;background:rgba(4,8,17,.55);font-size:11px;margin:4px 0}
+.match-assist{color:#7dd3fc;font-size:10px;text-align:right}
+.match-card-events{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.match-finance-own{padding:9px 10px;margin-top:7px;border-radius:11px;background:rgba(4,7,15,.72);border:1px solid rgba(255,255,255,.07)}
+.match-finance-title{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;margin-bottom:7px}
+.match-finance-title span{color:var(--muted);font-size:9px;text-transform:uppercase}
+.match-finance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.match-finance-grid small{display:block;color:var(--muted);font-size:9px}
+.match-finance-grid b{display:block;font-size:11px;white-space:nowrap}
+@media(max-width:680px){.dashboard-feature-grid{grid-template-columns:1fr}.dashboard-spotlight{gap:6px}.dashboard-metric{padding:10px}.dashboard-metric b{font-size:18px}.dashboard-shortcuts .btn{flex:1}.match-finance-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1053,7 +1072,7 @@ tr:last-child td{border:0}
    <button data-page="finance" class="">💰 &nbsp; Financeiro</button>
    <button data-page="sponsors" class="">🤝 &nbsp; Patrocinadores</button>
    <button data-page="seasons" class="">▣ &nbsp; Temporadas</button>
-   <button data-page="admin" class="active">⚙ &nbsp; Painel ADM</button>
+   <button data-page="admin" class="admin-only hidden">⚙ &nbsp; Painel ADM</button>
   </nav>
  </aside>
 
@@ -1099,10 +1118,11 @@ tr:last-child td{border:0}
      <div class="card stat"><label>NEGÓCIOS</label><strong id="kTransfers">5</strong><small>Transferências</small></div>
     </div>
 
-    <div class="grid content">
-     <div class="card">
-      <div class="cardhead"><h2>Classificação</h2><button class="btn secondary sm" onclick="go('standings')">Completa →</button></div>
-      <div class="tablewrap"><table><thead><tr><th>#</th><th>Clube</th><th>PTS</th><th>J</th><th>SG</th></tr></thead><tbody id="miniTable"></tbody></table></div>
+    <div class="dashboard-feature-grid">
+     <div class="card dashboard-feature-main">
+      <div class="cardhead"><div><span class="eyebrow">CENTRAL DA COMPETIÇÃO</span><h2>O próximo capítulo da liga</h2></div><span class="tag green">TEMPORADA ATIVA</span></div>
+      <div id="dashSpotlight" class="dashboard-spotlight"></div>
+      <div class="dashboard-shortcuts"><button class="btn" onclick="go('matches')">⚽ Central de jogos</button><button class="btn secondary" onclick="go('standings')">🏆 Ver classificação</button><button class="btn secondary" onclick="go('clubs')">🛡️ Explorar clubes</button></div>
      </div>
      <div class="card">
       <div class="cardhead"><h2>Notícias ao Vivo</h2><button class="btn secondary sm" onclick="go('news')">Todas →</button></div>
@@ -1195,9 +1215,9 @@ tr:last-child td{border:0}
    <!-- JOGOS & RESULTADOS -->
    <section class="section" id="matches">
     <div class="cardhead">
-     <div><h2>Jogos &amp; Resultados</h2><div class="sub">Filtre por rodada e data, antecipe confrontos ou lance placares com gols, assistências e cartões.</div></div>
+     <div><h2>Jogos &amp; Resultados</h2><div class="sub">Filtre por rodada, acompanhe os resultados e consulte gols, assistências e cartões.</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn gold sm" onclick="openRoundDatesModal()">📅 Datas das Rodadas</button>
+      
        <button class="btn cyan sm" id="autoFiveClubsBtn" onclick="generateFiveClubsFirstLegResults()">⚡ Gerar Jogos de Ida (5 Clubes)</button>
       <button class="btn secondary sm" onclick="openDrawModal()">🎲 Sortear Tabela</button>
       <button class="btn sm" onclick="openMatchModal(null)">+ Jogo Avulso</button>
@@ -1295,7 +1315,7 @@ tr:last-child td{border:0}
    </section>
 
    <!-- PAINEL ADM -->
-   <section class="section active" id="admin">
+   <section class="section" id="admin">
     <div class="grid content">
      <div class="card">
       <h2>⚙️ Valores Padrão &amp; Premiações (ADM)</h2>
@@ -1349,7 +1369,7 @@ tr:last-child td{border:0}
   <button data-page="finance" class=""><span>💰</span>Caixa</button>
   <button data-page="sponsors" class=""><span>🤝</span>Patroc.</button>
   <button data-page="seasons" class=""><span>▣</span>Anos</button>
-  <button data-page="admin" class="active"><span>⚙</span>ADM</button>
+  <button data-page="admin" class="admin-only hidden"><span>⚙</span>ADM</button>
  </div>
 </div>
 
@@ -5621,6 +5641,8 @@ function updateMarketTransferWindowBanner(isOpen){
 
 function render(){
   if(!league) return;
+  document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin()));
+  if($('admin') && !isAdmin()) $('admin').classList.remove('active');
   const rows = statsRows();
   const seasonMatches = matches.filter(m => m.season_id === season?.id);
   const playedMatches = seasonMatches.filter(m => m.status === 'played' && m.home_goals !== null);
@@ -5642,6 +5664,13 @@ function render(){
   $('kMatches').textContent = playedMatches.length;
   $('kMatchesSub').textContent = `de ${seasonMatches.length} jogos`;
   $('kTransfers').textContent = transfers.length;
+  const dashGoals = matchEvents.filter(e => e.season_id === season?.id && e.event_type === 'goal').length;
+  const dashUpcoming = schedMatches.length;
+  const dashSpotlight = $('dashSpotlight');
+  if(dashSpotlight) dashSpotlight.innerHTML = `
+    <div class="dashboard-metric"><small>Partidas concluídas</small><b>${playedMatches.length}<span class="sub"> / ${seasonMatches.length}</span></b></div>
+    <div class="dashboard-metric"><small>Gols na temporada</small><b class="gold">${dashGoals}</b></div>
+    <div class="dashboard-metric"><small>Jogos por disputar</small><b class="cyan">${dashUpcoming}</b></div>`;
 
   const pendingProps = proposals.filter(pr => pr.status === 'pending' && (isAdmin() || myClubIds().includes(pr.from_club_id)));
   $('notifBadge').textContent = pendingProps.length;
@@ -5736,7 +5765,7 @@ function render(){
     </div>`;
   }).join('') || `<div class="empty" style="grid-column:1/-1">${isAdmin() ? 'Nenhum patrocinador cadastrado ainda. Toque em "+ Novo Patrocinador" para adicionar marcas e fotos.' : 'Nenhum patrocinador oficial cadastrado na liga ainda.'}</div>`;
 
-  $('miniTable').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="club">${crest(r)}${esc(r.name)}</span></td><td class="accent"><b>${r.pts}</b></td><td>${r.j}</td><td>${r.sg > 0 ? '+' : ''}${r.sg}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Cadastre clubes.</td></tr>';
+  if($('miniTable')) $('miniTable').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="club">${crest(r)}${esc(r.name)}</span></td><td class="accent"><b>${r.pts}</b></td><td>${r.j}</td><td>${r.sg > 0 ? '+' : ''}${r.sg}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Cadastre clubes.</td></tr>';
   $('fullTable').innerHTML = rows.map((r, i) => `<tr><td><b>${i + 1}</b></td><td><span class="club">${crest(r)}${esc(r.name)}</span></td><td class="accent"><b>${r.pts}</b></td><td>${r.j}</td><td>${r.v}</td><td>${r.e}</td><td>${r.d}</td><td>${r.gp}</td><td>${r.gc}</td><td>${r.sg > 0 ? '+' : ''}${r.sg}</td></tr>`).join('') || '<tr><td colspan="10" class="empty">Sem clubes.</td></tr>';
   $('champPrizeBadge').textContent = `Prêmio Campeão: ${money(league.champion_prize)}`;
   $('scorerPrizeBadge').textContent = `Prêmio: ${money(league.top_scorer_prize)}`;
@@ -5859,10 +5888,8 @@ function render(){
   if(roundFilterEl){
     roundFilterEl.innerHTML = `<option value="ALL">📅 Todas as rodadas (${seasonMatches.length} jogos)</option>`
       + allRounds.map(r => {
-        const info = getRoundDateInfo(r);
         const cnt = seasonMatches.filter(m => (Number(m.round_number) || 1) === r).length;
-        const datePart = info ? ` • ${info.compactLabel}` : ' • Sem data';
-        return `<option value="${r}">Rodada ${r}${datePart} (${cnt})</option>`;
+        return `<option value="${r}">Rodada ${r} (${cnt})</option>`;
       }).join('');
     if([...roundFilterEl.options].some(o => o.value === prevRoundFilter)) roundFilterEl.value = prevRoundFilter;
   }
@@ -5921,15 +5948,11 @@ function render(){
   $('matchesScheduled').innerHTML = `<div class="match-card-list">` + (filteredSchedMatches.map((m, idx) => {
     const h = clubs.find(c => c.id === m.home_club_id), a = clubs.find(c => c.id === m.away_club_id);
     const rnd = Number(m.round_number) || 1;
-    const rInfo = getRoundDateInfo(rnd);
-    const dateBadge = rInfo
-      ? `<span class="tag gold">📅 ${esc(rInfo.compactLabel)}</span>`
-      : (isAdmin() ? `<button type="button" class="tag" onclick="openRoundDatesModal(${rnd})" title="Definir data da rodada">+ 📅 Data</button>` : '');
+    const dateBadge = '';
     return `<div class="match-card">
       <div class="match-card-top">
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
           <span class="tag">Jogo #${m.match_order || idx + 1} • Rodada ${rnd}</span>
-          ${dateBadge}
         </div>
         ${isAdmin() ? `<div style="display:flex;gap:6px;align-items:center"><button class="btn sm" onclick="openMatchModal('${m.id}')">⚽ Lançar Placar</button><button class="btn danger sm" onclick="deleteMatch('${m.id}')" title="Excluir jogo" aria-label="Excluir jogo">🗑️</button></div>` : '<span class="sub">Aguardando</span>'}
       </div>
@@ -5944,19 +5967,19 @@ function render(){
   $('matchesPlayed').innerHTML = `<div class="match-card-list">` + (filteredPlayedMatches.slice().reverse().map(m => {
     const h = clubs.find(c => c.id === m.home_club_id), a = clubs.find(c => c.id === m.away_club_id);
     const rnd = Number(m.round_number) || 1;
-    const rInfo = getRoundDateInfo(rnd);
     const evs = matchEvents.filter(e => e.match_id === m.id);
-    const summary = evs.map(e => {
-      const pl = players.find(x => x.id === e.player_id);
-      if(e.event_type === 'goal') return `⚽ ${pl?.name || ''}`;
-      if(e.event_type === 'yellow_card') return `🟨 ${pl?.name || ''}`;
-      return `🟥 ${pl?.name || ''}`;
-    }).join(' • ');
+    const goalsSummary = evs.filter(e => e.event_type === 'goal').map(e => {
+      const scorer = players.find(x => x.id === e.player_id);
+      const assister = e.assist_player_id ? players.find(x => x.id === e.assist_player_id) : null;
+      return `<div class="match-event-line"><span>⚽ <b>${esc(scorer?.name || 'Autor não informado')}</b></span>${assister ? `<span class="match-assist">↳ Assist. ${esc(assister.name)}</span>` : '<span class="match-assist">Sem assistência</span>'}</div>`;
+    }).join('');
+    const yellowSummary = evs.filter(e => e.event_type === 'yellow_card').map(e => `<span class="tag gold">🟨 ${esc(players.find(x => x.id === e.player_id)?.name || 'Jogador')}</span>`).join('');
+    const redSummary = evs.filter(e => e.event_type === 'red_card').map(e => `<span class="tag red">🟥 ${esc(players.find(x => x.id === e.player_id)?.name || 'Jogador')}</span>`).join('');
+    const summary = `${goalsSummary || '<span class="sub">Nenhum gol detalhado</span>'}${(yellowSummary || redSummary) ? `<div class="match-card-events">${yellowSummary}${redSummary}</div>` : ''}`;
     return `<div class="match-card">
       <div class="match-card-top">
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
           <span class="tag green">Rodada ${rnd} • Encerrado</span>
-          ${rInfo ? `<span class="tag gold">📅 ${esc(rInfo.compactLabel)}</span>` : ''}
         </div>
         ${isAdmin() ? `<div style="display:flex;gap:6px;align-items:center"><button class="btn secondary sm" onclick="openMatchModal('${m.id}')">✏️ Editar</button><button class="btn danger sm" onclick="deleteMatch('${m.id}')" title="Excluir jogo" aria-label="Excluir jogo">🗑️</button></div>` : ''}
       </div>
@@ -5969,29 +5992,36 @@ function render(){
         const hf = h ? calcMatchClubFinance(m, h.id) : null;
         const af = a ? calcMatchClubFinance(m, a.id) : null;
         if(!hf || !af) return '';
-        const hCls = hf.lucroLiquido >= 0 ? 'accent' : 'danger-txt';
-        const aCls = af.lucroLiquido >= 0 ? 'accent' : 'danger-txt';
-        return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(4,7,15,0.72);padding:8px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);font-size:11px">
-          <div><span class="sub" style="display:block;font-size:10px">🏠 ${esc(h?.name || 'Casa')} (Bilheteria: ${money(hf.bilheteria)})</span><span>Rec: <b class="accent">${money(hf.totalReceitas)}</b> • Desp: <b class="danger-txt">${money(hf.totalDespesas)}</b> • Lucro: <b class="${hCls}">${money(hf.lucroLiquido)}</b></span></div>
-          <div><span class="sub" style="display:block;font-size:10px">✈️ ${esc(a?.name || 'Visitante')} (Sem bilheteria)</span><span>Rec: <b class="accent">${money(af.totalReceitas)}</b> • Desp: <b class="danger-txt">${money(af.totalDespesas)}</b> • Lucro: <b class="${aCls}">${money(af.lucroLiquido)}</b></span></div>
-        </div>`;
+        const allowedIds = isAdmin() ? [h?.id, a?.id] : myClubIds();
+        return [{club:h,fin:hf,home:true},{club:a,fin:af,home:false}].filter(item => item.club && allowedIds.includes(item.club.id)).map(item => {
+          const f = item.fin, cls = f.lucroLiquido >= 0 ? 'accent' : 'danger-txt';
+          return `<div class="match-finance-own"><div class="match-finance-title">${item.home ? '🏠' : '✈️'} ${esc(item.club.name)} <span>${item.home ? 'Mandante' : 'Visitante'}</span></div><div class="match-finance-grid"><div><small>Bilheteria</small><b>${money(f.bilheteria)}</b></div><div><small>Receitas</small><b class="accent">${money(f.totalReceitas)}</b></div><div><small>Despesas</small><b class="danger-txt">${money(f.totalDespesas)}</b></div><div><small>Lucro líquido</small><b class="${cls}">${money(f.lucroLiquido)}</b></div></div></div>`;
+        }).join('');
       })()}
-      <div class="match-card-foot"><div class="sub">${esc(summary || 'Sem eventos individuais registrados')}</div></div>
+      <div class="match-card-foot"><div class="sub">${summary || '<span class="sub">Sem eventos individuais registrados</span>'}</div></div>
     </div>`;
   }).join('') || `<div class="empty">${(selectedRoundFilter !== 'ALL' || selectedMatchClub !== 'ALL') ? 'Nenhuma partida realizada encontrada para este filtro.' : 'Nenhuma partida realizada ainda.'}</div>`) + `</div>`;
 
   if($('auditFinBtn')) $('auditFinBtn').classList.toggle('hidden', !isAdmin());
+  ['syncCashBtn','runPayrollBtn'].forEach(id => { if($(id)) $(id).classList.toggle('hidden', !isAdmin()); });
   const finClubEl = $('finClubFilter');
+  if(finClubEl && !isAdmin()) finClubEl.classList.add('hidden');
   const prevFinClub = finClubEl?.value || 'ALL';
   if(finClubEl){
     finClubEl.innerHTML = `<option value="ALL">Todos os clubes (${clubs.length})</option>`
       + clubs.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
     if([...finClubEl.options].some(o => o.value === prevFinClub)) finClubEl.value = prevFinClub;
   }
-  const selectedFinClub = finClubEl?.value || 'ALL';
+  const myIdsForFinance = myClubIds();
+  if(!isAdmin() && finClubEl){
+    finClubEl.innerHTML = clubs.filter(c => myIdsForFinance.includes(c.id)).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+    if(myIdsForFinance.length) finClubEl.value = myIdsForFinance.includes(finClubEl.value) ? finClubEl.value : myIdsForFinance[0];
+  }
+  const selectedFinClub = isAdmin() ? (finClubEl?.value || 'ALL') : (myIdsForFinance[0] || '__NONE__');
   const selectedFinSeason = $('finSeasonFilter')?.value || 'CURRENT';
 
   const visibleLedger = ledger.filter(x => {
+    if(!isAdmin() && !myIdsForFinance.includes(x.club_id)) return false;
     if(/\[(SPONSOR_SIGN|SPONSOR_UNSIGN|MATCH_FLAGS):/.test(String(x.description || ''))) return false;
     if(selectedFinClub !== 'ALL' && x.club_id !== selectedFinClub) return false;
     if(selectedFinSeason === 'CURRENT' && season?.id && x.season_id && x.season_id !== season.id) return false;
@@ -6019,17 +6049,21 @@ function render(){
   if($('fPayrollSub')) $('fPayrollSub').textContent = `Folha/jogo (0,05%): ${money(payrollPerGame)}`;
 
   const finMatchesPool = (selectedFinSeason === 'CURRENT' ? playedMatches : matches.filter(m => m.status === 'played' && m.home_goals !== null))
-    .filter(m => selectedFinClub === 'ALL' || m.home_club_id === selectedFinClub || m.away_club_id === selectedFinClub)
-    .slice()
-    .reverse();
-
+    .filter(m => isAdmin()
+      ? (selectedFinClub === 'ALL' || m.home_club_id === selectedFinClub || m.away_club_id === selectedFinClub)
+      : (myIdsForFinance.includes(m.home_club_id) || myIdsForFinance.includes(m.away_club_id)))
+    .slice().sort((a,b) => (Number(b.round_number)||0) - (Number(a.round_number)||0) || new Date(b.created_at||0)-new Date(a.created_at||0));
   const matchFinRowsHtml = [];
+  const matchHistoryCounters = {};
   finMatchesPool.forEach(m => {
     const hClub = clubs.find(c => c.id === m.home_club_id);
     const aClub = clubs.find(c => c.id === m.away_club_id);
-    const targetIds = selectedFinClub === 'ALL' ? [m.home_club_id, m.away_club_id] : [selectedFinClub];
+    const targetIds = isAdmin()
+      ? (selectedFinClub === 'ALL' ? [m.home_club_id, m.away_club_id] : [selectedFinClub])
+      : [myIdsForFinance.find(id => id === m.home_club_id || id === m.away_club_id)].filter(Boolean);
     targetIds.forEach(cid => {
-      if(!cid) return;
+      if(!cid || (matchHistoryCounters[cid] || 0) >= 5) return;
+      matchHistoryCounters[cid] = (matchHistoryCounters[cid] || 0) + 1;
       const fin = calcMatchClubFinance(m, cid);
       if(!fin) return;
       const cObj = clubs.find(c => c.id === cid);
@@ -6053,8 +6087,8 @@ function render(){
     $('matchFinanceRows').innerHTML = matchFinRowsHtml.join('') || '<tr><td colspan="9" class="empty">Nenhuma partida realizada para o filtro selecionado.</td></tr>';
   }
 
-  const last10Ledger = visibleLedger.slice(0, 10);
-  $('ledgerRows').innerHTML = last10Ledger.map(x => `<tr><td>${esc(clubs.find(c => c.id === x.club_id)?.name || '—')}</td><td><span class="tag ${x.entry_type === 'income' ? 'green' : 'red'}">${x.entry_type === 'income' ? 'Receita' : 'Despesa'}</span></td><td>${esc(String(x.description || '').replace(/\s*\[(SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|AUDIT_FIX):[^\]]+\]/g, ''))}</td><td><b>${money(x.amount)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="empty">Sem lançamentos.</td></tr>';
+  const lastLedgerRows = visibleLedger.slice().sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0,5);
+  $('ledgerRows').innerHTML = lastLedgerRows.map(x => `<tr><td>${esc(clubs.find(c => c.id === x.club_id)?.name || '—')}</td><td><span class="tag ${x.entry_type === 'income' ? 'green' : 'red'}">${x.entry_type === 'income' ? 'Receita' : 'Despesa'}</span></td><td>${esc(String(x.description || '').replace(/\s*\[(SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|AUDIT_FIX):[^\]]+\]/g, ''))}</td><td><b>${money(x.amount)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="empty">Sem lançamentos.</td></tr>';
 
   $('seasonList').innerHTML = seasons.map(s => `<div class="fixture"><div><b>${esc(s.name)}</b></div><span class="tag ${s.status === 'active' ? 'green' : ''}">${s.status === 'active' ? 'ATIVA' : 'ENCERRADA'}</span></div>`).join('');
   $('cfgGoal').value = league.goal_bonus ?? 50000;
@@ -6161,6 +6195,7 @@ function openClubSquadModal(clubId){
 }
 
 function go(page){
+  if(page === 'admin' && !isAdmin()){ toast('Acesso restrito ao administrador.'); page = 'dashboard'; }
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === page));
   document.querySelectorAll('[data-page]').forEach(b => {
     const active = b.dataset.page === page;
