@@ -997,6 +997,35 @@ tr:last-child td{border:0}
 .match-finance-grid b{display:block;font-size:11px;white-space:nowrap}
 @media(max-width:680px){.dashboard-feature-grid{grid-template-columns:1fr}.dashboard-spotlight{gap:6px}.dashboard-metric{padding:10px}.dashboard-metric b{font-size:18px}.dashboard-shortcuts .btn{flex:1}.match-finance-grid{grid-template-columns:1fr 1fr}}
 
+
+/* MASTER LIGA 2.0 — CENTRO TÁTICO DO CLUBE */
+.club-profile-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(132,185,255,.28);border-radius:17px;padding:17px;margin:0 0 13px;background:linear-gradient(110deg,rgba(4,12,27,.96),rgba(8,30,62,.83)),radial-gradient(circle at 85% 20%,rgba(48,133,255,.3),transparent 45%)}
+.club-profile-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,12,27,.15),rgba(4,12,27,.35)),var(--club-cover,none) center/cover no-repeat;opacity:.22}
+.club-profile-top{display:flex;align-items:center;gap:13px;min-width:0}
+.club-profile-photo{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border-radius:14px;border:1px solid rgba(177,210,255,.4);background:#101d33;box-shadow:0 8px 25px #0008}
+.club-profile-name{font-family:'Teko',sans-serif;font-size:32px;line-height:.95;font-weight:700;overflow-wrap:anywhere}
+.club-profile-kicker{font-size:9px;letter-spacing:1.5px;color:#8fc5ff;font-weight:900}
+.tactic-panel{margin:12px 0;background:linear-gradient(155deg,rgba(10,23,44,.96),rgba(5,12,25,.98));border:1px solid rgba(119,173,245,.2);border-radius:16px;padding:12px}
+.tactic-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tactic-toolbar select{max-width:170px;background:#08162b;color:#fff;border:1px solid #355579;border-radius:9px;padding:8px;font-size:11px}
+.tactic-pitch{position:relative;width:100%;aspect-ratio: .78;max-height:590px;overflow:hidden;border:1px solid rgba(194,225,255,.35);border-radius:12px;background:repeating-linear-gradient(0deg,#176b48 0%,#176b48 12.5%,#1b754f 12.5%,#1b754f 25%);box-shadow:inset 0 0 35px #001b18aa}
+.tactic-pitch:before{content:"";position:absolute;inset:2.5%;border:1px solid #ffffff9c;border-radius:2px}
+.pitch-midline{position:absolute;left:2.5%;right:2.5%;top:50%;border-top:1px solid #ffffff9c}
+.pitch-circle{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffffff9c;border-radius:50%}
+.pitch-box{position:absolute;left:27%;width:46%;height:15%;border:1px solid #ffffff9c}
+.pitch-box.top{top:2.5%;border-top:0}.pitch-box.bottom{bottom:2.5%;border-bottom:0}
+.pitch-goal{position:absolute;left:39%;width:22%;height:4%;border:1px solid #ffffff9c}
+.pitch-goal.top{top:2.5%;border-top:0}.pitch-goal.bottom{bottom:2.5%;border-bottom:0}
+.tactic-slot{position:absolute;transform:translate(-50%,-50%);width:64px;max-width:19%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.tactic-shirt{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f4f8ff,#8dbbff);color:#09264b;border:2px solid #fff;box-shadow:0 3px 10px #001b19aa;font-size:10px;font-weight:1000}
+.tactic-slot select{width:100%;min-width:0;padding:3px 2px;border-radius:6px;background:#06172ddd;color:#fff;border:1px solid #ffffff66;font-size:8px;text-align:center;text-overflow:ellipsis}
+.tactic-slot small{font-size:8px;color:#eaf4ff;text-shadow:0 1px 3px #001;font-weight:900;white-space:nowrap}
+.tactic-foot{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:9px}
+.tactic-bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.tactic-bench-item{background:#071426;border:1px solid #ffffff12;border-radius:9px;padding:7px;font-size:10px;display:flex;justify-content:space-between;gap:5px}
+.tactic-rating{font-family:'Teko',sans-serif;font-size:21px;color:#a9d2ff}
+@media(max-width:390px){.club-profile-photo{width:68px;height:68px;flex-basis:68px}.club-profile-name{font-size:27px}.tactic-panel{padding:8px}.tactic-slot{width:55px}.tactic-shirt{width:25px;height:25px}}
+
 </style>
 
 <style id="master-liga-premium-blue">
@@ -4746,12 +4775,25 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   </div>
   <div style="display:flex;gap:6px;flex-shrink:0" id="sqClubActions"></div>
  </div>
+ <div id="sqClubProfileHero" class="club-profile-hero"></div>
  <div class="moneygrid three-cols" style="margin-bottom:12px">
   <div><span>CAIXA</span><strong class="accent" id="sqClubCash">R$ 0</strong></div>
   <div><span>ATLETAS / OVR</span><strong id="sqClubStats">0 • 0</strong></div>
   <div><span>FOLHA (0,05%)</span><strong class="cyan" id="sqClubPayroll">R$ 0</strong></div>
  </div>
  <div id="sqClubSponsors"></div>
+ <div class="tactic-panel">
+  <div class="tactic-toolbar">
+   <div><div class="eyebrow" style="color:#8fc5ff">CENTRO TÁTICO</div><b style="font-size:13px">Escalação titular</b><div class="sub">Monte o time que será usado no EA SPORTS FC.</div></div>
+   <select id="tacticFormation" aria-label="Formação tática" onchange="changeTacticFormation(this.value)"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-3-2-1</option></select>
+  </div>
+  <div class="tactic-pitch" id="tacticPitch">
+   <div class="pitch-midline"></div><div class="pitch-circle"></div><div class="pitch-box top"></div><div class="pitch-box bottom"></div><div class="pitch-goal top"></div><div class="pitch-goal bottom"></div>
+   <div id="tacticSlots"></div>
+  </div>
+  <div class="tactic-foot"><span class="sub" id="tacticSummary">11 posições • escalação salva por clube</span><div style="display:flex;gap:6px"><button class="btn secondary sm" type="button" onclick="resetClubTactic()">↺ Limpar</button><button class="btn sm" type="button" onclick="saveClubTactic()">💾 Salvar escalação</button></div></div>
+  <div class="eyebrow" style="margin-top:12px">BANCO DE RESERVAS</div><div id="tacticBench" class="tactic-bench"></div>
+ </div>
  <div id="sqPlayersByPos" style="max-height:52vh;overflow-y:auto;padding-right:2px;margin-top:8px"></div>
  <div class="modalfoot"><button type="button" class="btn secondary" onclick="closeModal('clubSquadModal')">Fechar</button></div>
 </div></div>
@@ -5797,7 +5839,7 @@ function render(){
   $('notifBadge').textContent = pendingProps.length;
   $('notifBadge').classList.toggle('hidden', pendingProps.length === 0);
 
-  const cleanNewsText = txt => String(txt || '').replace(/\s*\[(?:SPONSOR_SIGN|SPONSOR_UNSIGN|SPONSOR_RATE|ROUND_DATES|MATCH_FLAGS|GOAL_TIMING|SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|PLAYER_PHOTO|CLUB_LOGO|AUDIT_FIX[^\]]*):[^\]]+\]/g, '').trim();
+  const cleanNewsText = txt => String(txt || '').replace(/\s*\[(?:SPONSOR_SIGN|SPONSOR_UNSIGN|SPONSOR_RATE|ROUND_DATES|MATCH_FLAGS|GOAL_TIMING|SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|PLAYER_PHOTO|CLUB_LOGO|LINEUP|AUDIT_FIX[^\]]*):[^\]]+\]/g, '').trim();
   const visibleNews = news.filter(n => String(n.category || '').toUpperCase() !== 'SISTEMA');
   if(visibleNews.length){
     $('tickerTitle').textContent = `${visibleNews[0].title} — ${cleanNewsText(visibleNews[0].body)}`;
@@ -6241,9 +6283,78 @@ const POSITION_LABELS = {
   ATA: '⚽ Atacantes'
 };
 
+
+const TACTIC_FORMATIONS = {
+ '4-3-3': [[50,88],[18,69],[39,73],[61,73],[82,69],[30,49],[50,54],[70,49],[17,25],[50,17],[83,25]],
+ '4-2-3-1': [[50,88],[18,69],[39,73],[61,73],[82,69],[39,57],[61,57],[18,35],[50,34],[82,35],[50,15]],
+ '4-4-2': [[50,88],[18,69],[39,73],[61,73],[82,69],[18,48],[39,53],[61,53],[82,48],[38,23],[62,23]],
+ '4-1-2-1-2': [[50,88],[18,69],[39,73],[61,73],[82,69],[50,62],[27,43],[73,43],[50,31],[38,15],[62,15]],
+ '3-5-2': [[50,88],[28,72],[50,75],[72,72],[12,48],[35,54],[50,60],[65,54],[88,48],[38,23],[62,23]],
+ '5-3-2': [[50,88],[12,69],[31,73],[50,75],[69,73],[88,69],[30,49],[50,54],[70,49],[38,23],[62,23]],
+ '4-3-2-1': [[50,88],[18,69],[39,73],[61,73],[82,69],[30,52],[50,57],[70,52],[36,31],[64,31],[50,15]]
+};
+const TACTIC_ROLE_NAMES = ['GOL','LE','ZAG','ZAG','LD','VOL','MC','MC','PE','ATA','PD'];
+let activeTacticClubId = null;
+let activeTacticPlayers = [];
+let activeTacticSelection = [];
+let activeTacticFormation = '4-3-3';
+function decodeTacticRecord(body){
+ const re=/\[LINEUP:([^:\]]+):([A-Za-z0-9+/=]+)\]/g; let m,last=null;
+ while((m=re.exec(String(body||'')))) if(m[1]===activeTacticClubId) last=m[2];
+ if(!last) return null;
+ try{return JSON.parse(decodeURIComponent(escape(atob(last))))}catch(_){return null}
+}
+function loadClubTactic(clubId){
+ activeTacticClubId=clubId;
+ const records=news.filter(n=>String(n.body||'').includes('[LINEUP:')).slice().sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0));
+ let saved=null;
+ records.forEach(n=>{const re=/\[LINEUP:([^:\]]+):([A-Za-z0-9+/=]+)\]/g;let m;while((m=re.exec(String(n.body||''))))if(m[1]===clubId){try{saved=JSON.parse(decodeURIComponent(escape(atob(m[2]))))}catch(_){}}});
+ activeTacticFormation=TACTIC_FORMATIONS[saved?.formation]?saved.formation:'4-3-3';
+ activeTacticSelection=Array.isArray(saved?.slots)?saved.slots.slice(0,11):Array(11).fill('');
+ while(activeTacticSelection.length<11)activeTacticSelection.push('');
+ activeTacticPlayers=players.filter(p=>p.club_id===clubId).slice().sort((a,b)=>(Number(b.overall)||0)-(Number(a.overall)||0));
+}
+function renderClubTactic(){
+ const formation=$('tacticFormation'); if(!formation)return;
+ formation.value=activeTacticFormation;
+ const coords=TACTIC_FORMATIONS[activeTacticFormation]||TACTIC_FORMATIONS['4-3-3'];
+ const used=activeTacticSelection.filter(Boolean);
+ $('tacticSlots').innerHTML=coords.map(([x,y],i)=>{
+  const selected=activeTacticPlayers.find(p=>p.id===activeTacticSelection[i]);
+  const options='<option value="">— Vazio —</option>'+activeTacticPlayers.map(p=>`<option value="${p.id}" ${p.id===activeTacticSelection[i]?'selected':''}>${esc(p.name)} · ${p.overall||'—'} (${esc(p.position||'')})</option>`).join('');
+  return `<div class="tactic-slot" style="left:${x}%;top:${y}%"><div class="tactic-shirt">${selected?Number(selected.overall)||'★':'+'}</div><small>${selected?esc(selected.name.split(' ').slice(-1)[0]):TACTIC_ROLE_NAMES[i]}</small><select aria-label="Jogador ${i+1}" onchange="setTacticPlayer(${i},this.value)">${options}</select></div>`;
+ }).join('');
+ const bench=activeTacticPlayers.filter(p=>!used.includes(p.id)).slice(0,8);
+ $('tacticBench').innerHTML=bench.length?bench.map(p=>`<div class="tactic-bench-item"><span>${esc(p.name)} <span class="sub">${esc(p.position||'')}</span></span><b class="tactic-rating">${p.overall||'—'}</b></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Sem reservas disponíveis.</div>';
+ const avg=used.length?Math.round(activeTacticPlayers.filter(p=>used.includes(p.id)).reduce((a,p)=>a+(Number(p.overall)||0),0)/used.length):0;
+ $('tacticSummary').textContent=`${used.length}/11 titulares • OVR médio ${avg} • ${activeTacticFormation}`;
+}
+function setTacticPlayer(index,playerId){
+ if(playerId && activeTacticSelection.some((id,i)=>id===playerId&&i!==index)){toast('Este atleta já está escalado em outra posição.');renderClubTactic();return}
+ activeTacticSelection[index]=playerId;renderClubTactic();
+}
+function changeTacticFormation(value){
+ if(!TACTIC_FORMATIONS[value])return;
+ activeTacticFormation=value;renderClubTactic();
+}
+function resetClubTactic(){
+ activeTacticSelection=Array(11).fill('');renderClubTactic();
+}
+async function saveClubTactic(){
+ if(!activeTacticClubId)return;
+ if(!canManageClub(activeTacticClubId) && !isAdmin())return toast('Apenas o responsável pelo clube ou ADM pode salvar a escalação.');
+ const payload={formation:activeTacticFormation,slots:activeTacticSelection,updated_at:new Date().toISOString()};
+ const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+ const c=clubs.find(x=>x.id===activeTacticClubId);
+ const {error}=await sb.from('league_news').insert({league_id:league.id,category:'SISTEMA',title:`Escalação — ${c?.name||'Clube'}`,body:`[LINEUP:${activeTacticClubId}:${encoded}]`});
+ if(error){try{localStorage.setItem('ml_lineup_'+activeTacticClubId,JSON.stringify(payload));toast('Escalação salva neste aparelho. Sincronização indisponível: '+error.message)}catch(_){toast('Não foi possível salvar a escalação: '+error.message)}return}
+ toast('Escalação salva e sincronizada para a liga!');await loadAll();openClubSquadModal(activeTacticClubId);
+}
+
 function openClubSquadModal(clubId){
   const c = clubs.find(x => x.id === clubId);
   if(!c) return;
+  loadClubTactic(clubId);
   const ps = players
     .filter(p => p.club_id === c.id)
     .slice()
@@ -6264,6 +6375,11 @@ function openClubSquadModal(clubId){
   $('sqClubCash').textContent = money(c.balance);
   $('sqClubStats').textContent = `${ps.length} atl. • ${avg}`;
   $('sqClubPayroll').textContent = money(payroll);
+  const initials = (c.name||'CL').split(/\\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  const hero = $('sqClubProfileHero');
+  hero.style.setProperty('--club-cover', c.logo_url ? `url("${String(c.logo_url).replace(/["\\\\]/g,'')}")` : 'none');
+  hero.innerHTML = `<div class="club-profile-top">${c.logo_url ? `<img class="club-profile-photo" src="${esc(c.logo_url)}" alt="Foto de ${esc(c.name)}" onerror="this.style.display='none'">` : `<div class="club-profile-photo" style="display:grid;place-items:center;font:700 28px Teko;color:#a9d2ff">${esc(initials)}</div>`}<div style="min-width:0"><div class="club-profile-kicker">MASTER LIGA 2.0 • CLUB PROFILE</div><div class="club-profile-name">${esc(c.name)}</div><div class="sub">${esc(c.owner_name||'Clube participante')} • ${ps.length} atletas no elenco</div></div></div>`;
+  renderClubTactic();
 
   const actions = [];
   if(canManageClub(c.id)){
