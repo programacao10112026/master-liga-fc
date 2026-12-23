@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -1170,7 +1170,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitAuth()">
   </div>
   <button type="button" class="btn" style="width:100%;margin-top:4px" id="authSubmit" onclick="submitAuth()">Entrar na Liga →</button>
-  <button type="button" class="btn gold" style="width:100%;margin-top:8px" id="pwaInstallBtn" onclick="installMasterLigaApp()">📲 Instalar Aplicativo no Celular</button>
+  <button type="button" class="btn gold hidden" style="width:100%;margin-top:8px" id="pwaInstallBtn" onclick="installMasterLigaApp()">📲 Instalar Aplicativo no Celular</button>
 
   <div class="authlinks" style="justify-content:space-between;align-items:center">
    <button type="button" onclick="downloadSelfHtml()" style="color:#A9D2FF">⬇️ Baixar index.html</button>
@@ -1196,9 +1196,9 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   <div class="leaguebox"><small class="eyebrow">LIGA ATIVA</small><strong id="sideLeague">Master Liga 2.0</strong><small id="sideSeason" style="display:block;margin-top:4px;color:var(--gold-light);font-weight:700">MASTER LIGA 2.0</small></div>
   <nav class="nav" id="nav">
    <button class="" data-page="dashboard">▦ &nbsp; Início &amp; Ao Vivo</button>
-   <button data-page="standings">🏆 &nbsp; Classificação &amp; Stats</button>
-   <button data-page="market">⇄ &nbsp; Mercado &amp; Multas</button>
-   <button data-page="clubs">◈ &nbsp; Clubes &amp; Elencos</button>
+   <button data-page="standings" class="">🏆 &nbsp; Classificação &amp; Stats</button>
+   <button data-page="market" class="">⇄ &nbsp; Mercado &amp; Multas</button>
+   <button data-page="clubs" class="">◈ &nbsp; Clubes &amp; Elencos</button>
    <button data-page="matches" class="">⚽ &nbsp; Jogos &amp; Resultados</button>
    <button data-page="finance" class="">💰 &nbsp; Financeiro</button>
    <button data-page="sponsors" class="">🤝 &nbsp; Patrocinadores</button>
@@ -1515,9 +1515,9 @@ td{border-bottom-color:rgba(145,180,222,.08)}
  <!-- BARRA INFERIOR FLUTUANTE (SÓ APARECE APÓS LOGIN) -->
  <div class="mobilebar" id="mobileNav">
   <button class="" data-page="dashboard"><span>▦</span>Início</button>
-  <button data-page="standings"><span>🏆</span>Tabela</button>
-  <button data-page="market"><span>⇄</span>Mercado</button>
-  <button data-page="clubs"><span>◈</span>Clubes</button>
+  <button data-page="standings" class=""><span>🏆</span>Tabela</button>
+  <button data-page="market" class=""><span>⇄</span>Mercado</button>
+  <button data-page="clubs" class=""><span>◈</span>Clubes</button>
   <button data-page="matches" class=""><span>⚽</span>Jogos</button>
   <button data-page="finance" class=""><span>💰</span>Caixa</button>
   <button data-page="sponsors" class=""><span>🤝</span>Patroc.</button>
@@ -8149,7 +8149,12 @@ async function confirmBuyout(){ return runLocked('buyout', async () => {
   if(!buyer || buyer.id === player.club_id) return toast('Selecione um clube comprador válido.');
   if(!canManageClub(buyerId)) return toast('Sua conta não está vinculada ao clube comprador selecionado. Peça ao ADM para conferir o vínculo em Clubes.');
   const { error } = await sb.rpc('buyout_player', { p_league_id: league.id, p_season_id: season?.id || null, p_player_id: pid, p_buyer_club_id: buyerId });
-  if(error) return toast('Não foi possível concluir a contratação: ' + error.message);
+  if(error){
+    const message = String(error.message || 'Erro desconhecido');
+    const permissionDenied = /apenas o\s*(adm|administrador)|s[oó] pode trocar o escudo|alterar dados ou saldo do clube/i.test(message);
+    const detail = permissionDenied ? 'O Supabase recusou a transferência por uma regra de autorização no banco de dados. O administrador precisa revisar a função guard_player_non_admin_update.' : message;
+    return toast('Não foi possível concluir a contratação: ' + detail);
+  }
   closeModal('buyoutModal');
   toast('Multa paga! Jogador contratado imediatamente.');
   await loadAll();
