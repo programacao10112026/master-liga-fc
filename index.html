@@ -1244,7 +1244,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <div><h1 id="pageTitle">Painel ADM</h1><p id="pageSub">Configure valores, prêmios e regras.</p></div>
    <div class="topright">
     <span class="pill">● AO VIVO</span>
-    <button class="btn gold sm quick-transfer-btn" id="transferWindowToggleBtn" type="button" onclick="toggleTransferWindow()" title="Fechar transferências para todos os clubes">🔒 Fechar Janela</button><span class="pill" id="transferWindowStatus" aria-live="polite">Janela de transferências aberta</span>
+    <button class="btn gold sm quick-transfer-btn" id="transferWindowToggleBtn" type="button" onclick="toggleTransferWindow()" title="Abrir transferências para todos os clubes">🔓 Abrir Janela</button><span class="pill danger" id="transferWindowStatus" aria-live="polite">Janela de transferências fechada</span>
     <button class="iconbtn" onclick="openNotifications()" title="Propostas e Notificações">🔔<span class="badge hidden" id="notifBadge">0</span></button>
     <button class="btn secondary sm" onclick="logout()">Sair</button>
     <div class="avatar" id="avatar">A</div>
@@ -1265,7 +1265,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <section class="section ml-home" id="dashboard">
     <div class="ticker ml-livebar" onclick="go('news')">
      <span class="live-dot">PLANTÃO AO VIVO</span>
-     <div class="ml-livecopy"><b id="tickerTitle">💰 Meta Alcançada! Sociedade Kalça Esportiva +R$ 10.000.000 — Sociedade Kalça Esportiva cumpriu a meta "Muralha Intransponível" do patrocinador PauluFusos e recebeu R$ 10.000.000 no caixa!</b></div>
+     <div class="ml-livecopy"><b id="tickerTitle">💰 Meta Alcançada! Barcelona +R$ 12.500.000 — Barcelona cumpriu a meta "Garçom de Elite" do patrocinador PauluFusos e recebeu R$ 12.500.000 no caixa!</b></div>
      <span class="ml-live-link">CENTRAL <span aria-hidden="true">↗</span></span>
     </div>
 
@@ -1287,8 +1287,8 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     <div class="grid stats ml-stats">
      <div class="card stat ml-stat"><div class="ml-stat-icon">♜</div><label>CLUBES</label><strong id="kClubs">10</strong><small>Na disputa</small><span class="ml-stat-foot">CLUB DIRECTORY</span></div>
      <div class="card stat ml-stat"><div class="ml-stat-icon">✦</div><label>ATLETAS</label><strong id="kPlayers">221</strong><small>Elencos registrados</small><span class="ml-stat-foot">PLAYER DATABASE</span></div>
-     <div class="card stat ml-stat"><div class="ml-stat-icon">◷</div><label>JOGOS FEITOS</label><strong id="kMatches">54</strong><small id="kMatchesSub">de 90 jogos</small><span class="ml-stat-foot">MATCH CENTER</span></div>
-     <div class="card stat ml-stat"><div class="ml-stat-icon">⇄</div><label>NEGÓCIOS</label><strong id="kTransfers">5</strong><small>Movimentações no mercado</small><span class="ml-stat-foot">TRANSFER MARKET</span></div>
+     <div class="card stat ml-stat"><div class="ml-stat-icon">◷</div><label>JOGOS FEITOS</label><strong id="kMatches">72</strong><small id="kMatchesSub">de 90 jogos</small><span class="ml-stat-foot">MATCH CENTER</span></div>
+     <div class="card stat ml-stat"><div class="ml-stat-icon">⇄</div><label>NEGÓCIOS</label><strong id="kTransfers">7</strong><small>Movimentações no mercado</small><span class="ml-stat-foot">TRANSFER MARKET</span></div>
     </div>
 
     <div class="ml-section-heading ml-heading-spaced"><div><span class="ml-overline">CENTRAL DA LIGA</span><h2>O jogo não para</h2></div><span class="ml-heading-mark">02 <i></i> MATCHDAY</span></div>
@@ -1297,9 +1297,9 @@ td{border-bottom-color:rgba(145,180,222,.08)}
       <div class="ml-card-topline"><span class="ml-overline">SEASON REPORT</span><span class="ml-season-status"><i></i> TEMPORADA ATIVA</span></div>
       <div class="ml-season-title"><h2>O próximo capítulo<br><em>começa agora.</em></h2><p>Os números contam a história. Dentro de campo, você escreve o final.</p></div>
       <div id="dashSpotlight" class="dashboard-spotlight">
-    <div class="dashboard-metric"><small>Partidas concluídas</small><b>54<span class="sub"> / 90</span></b></div>
-    <div class="dashboard-metric"><small>Gols na temporada</small><b class="gold">195</b></div>
-    <div class="dashboard-metric"><small>Jogos por disputar</small><b class="cyan">36</b></div></div>
+    <div class="dashboard-metric"><small>Partidas concluídas</small><b>72<span class="sub"> / 90</span></b></div>
+    <div class="dashboard-metric"><small>Gols na temporada</small><b class="gold">281</b></div>
+    <div class="dashboard-metric"><small>Jogos por disputar</small><b class="cyan">18</b></div></div>
       <div class="dashboard-shortcuts ml-season-actions"><button class="btn" onclick="go('matches')">⚽ Central de jogos <span>↗</span></button><button class="btn secondary" onclick="go('standings')">🏆 Classificação</button><button class="btn secondary" onclick="go('clubs')">🛡️ Clubes</button></div>
      </div>
      <div class="card ml-news-card">
@@ -1359,7 +1359,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
      <div class="champions-hero-mark">LEGENDS<br><b>NEVER<br>FADE</b></div>
     </div>
     <div class="cardhead"><div><h2>🏆 Galeria de campeões</h2><div class="sub">Campeão, vice e terceiro colocado de cada temporada encerrada.</div></div><span class="tag gold" id="championsCount">0 temporadas</span></div>
-    <div id="championsGallery" class="champions-gallery"><div class="empty">Nenhuma temporada encerrada registrada ainda.</div></div>
+    <div id="championsGallery" class="champions-gallery"><div class="empty">🏆 Ainda não há campeões registrados. Encerre uma temporada para inaugurar o Hall dos Campeões.</div></div>
    </section>
 
    <!-- MERCADO DA BOLA -->
@@ -1369,20 +1369,20 @@ td{border-bottom-color:rgba(145,180,222,.08)}
      <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="btn gold sm" id="tmSyncMktBtn" onclick="openTransfermarktModal()">📊 Atualizar Transfermarkt</button>
       <button class="btn secondary sm" onclick="openPlayerModal()">+ Jogador</button>
-      <button class="btn sm" id="marketOfferBtn" onclick="openOfferModal()">⇄ Propor Negócio</button>
+      <button class="btn sm hidden" id="marketOfferBtn" onclick="openOfferModal()">⇄ Propor Negócio</button>
      </div>
     </div>
-    <div id="marketTransferWindowBanner" class="market-transfer-hero is-open" role="status" aria-live="polite">
+    <div id="marketTransferWindowBanner" class="market-transfer-hero is-closed" role="status" aria-live="polite">
      <div class="market-transfer-copy">
       <div class="market-transfer-kicker">MASTER LIGA 2.0 • MERCADO DA BOLA</div>
-      <h2 class="market-transfer-title" id="marketTransferWindowTitle">MERCADO ABERTO</h2>
-      <p class="market-transfer-desc" id="marketTransferWindowDescription">Negociações, propostas, dispensas e pagamentos de multas liberados para os clubes.</p>
+      <h2 class="market-transfer-title" id="marketTransferWindowTitle">MERCADO FECHADO</h2>
+      <p class="market-transfer-desc" id="marketTransferWindowDescription">Negociações, propostas, dispensas e pagamentos de multas estão temporariamente bloqueados.</p>
      </div>
-     <div class="market-transfer-status"><span class="market-transfer-status-dot"></span><span id="marketTransferWindowStatus">NEGOCIAÇÕES LIBERADAS</span></div>
+     <div class="market-transfer-status"><span class="market-transfer-status-dot"></span><span id="marketTransferWindowStatus">NEGOCIAÇÕES BLOQUEADAS</span></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px">
      <div class="searchbar" style="margin:0"><span>⌕</span><input id="playerSearch" type="search" placeholder="Buscar atleta por nome ou posição..." autocomplete="off" aria-label="Buscar atletas"></div>
-     <select id="playerClubFilter" onchange="render()" aria-label="Filtrar atletas por clube" style="padding:11px 12px;border-radius:12px;background:rgba(5,9,19,.78);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:700;max-width:175px"><option value="ALL">Todos os clubes (221)</option><option value="FREE">Mercado Livre (0)</option><option value="a756e390-c996-4e3a-a4ea-0605d92f6826">Barcelona (23)</option><option value="0e239474-52b5-4da3-a818-dc4984f3c78f">Bayer de Munique (24)</option><option value="68d64361-7104-489c-913c-5b808ec1e054">Drauzio Vrau Nelas (22)</option><option value="382fa682-7203-4ca5-89f1-d574b8f5a8a6">Levante Bagre (21)</option><option value="034e51bb-bb49-4303-abbf-3c993e02cd3b">Manchester City (24)</option><option value="0ef22f3a-ec7c-4bd9-8a30-922f6b6a6788">Nariga FC (19)</option><option value="d37c7891-c893-43c2-9c33-035fcd26a271">PSG (21)</option><option value="e0af9ea5-b39c-4d53-be52-37b2491a0d7d">REAL CABANAS FC (22)</option><option value="116af809-f693-4e9f-9744-2d950ca7e4cc">Real Madrid (23)</option><option value="4a5dce1a-df3d-4131-8270-f663756866e4">Sociedade Kalça Esportiva (22)</option></select>
+     <select id="playerClubFilter" onchange="render()" aria-label="Filtrar atletas por clube" style="padding:11px 12px;border-radius:12px;background:rgba(5,9,19,.78);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:700;max-width:175px"><option value="ALL">Todos os clubes (221)</option><option value="FREE">Mercado Livre (0)</option><option value="a756e390-c996-4e3a-a4ea-0605d92f6826">Barcelona (23)</option><option value="0e239474-52b5-4da3-a818-dc4984f3c78f">Bayer de Munique (24)</option><option value="68d64361-7104-489c-913c-5b808ec1e054">Drauzio Vrau Nelas (22)</option><option value="382fa682-7203-4ca5-89f1-d574b8f5a8a6">Levante Bagre (22)</option><option value="034e51bb-bb49-4303-abbf-3c993e02cd3b">Manchester City (24)</option><option value="0ef22f3a-ec7c-4bd9-8a30-922f6b6a6788">Nariga FC (18)</option><option value="d37c7891-c893-43c2-9c33-035fcd26a271">PSG (21)</option><option value="e0af9ea5-b39c-4d53-be52-37b2491a0d7d">REAL CABANAS FC (22)</option><option value="116af809-f693-4e9f-9744-2d950ca7e4cc">Real Madrid (23)</option><option value="4a5dce1a-df3d-4131-8270-f663756866e4">Sociedade Kalça Esportiva (22)</option></select>
     </div>
     <div class="searchmeta" id="playerSearchMeta">221 de 221 atletas</div>
     <div class="tabs">
@@ -1393,7 +1393,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     <div id="mkt-history" class="card hidden">
      <div class="cardhead">
       <h2>Negócios Fechados</h2>
-      <select id="transferClubFilter" onchange="render()" aria-label="Filtrar transferências por clube" style="padding:8px 11px;border-radius:10px;background:rgba(5,9,19,.85);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:700;max-width:190px"><option value="ALL">Todos os clubes (5)</option><option value="a756e390-c996-4e3a-a4ea-0605d92f6826">Barcelona</option><option value="0e239474-52b5-4da3-a818-dc4984f3c78f">Bayer de Munique</option><option value="68d64361-7104-489c-913c-5b808ec1e054">Drauzio Vrau Nelas</option><option value="382fa682-7203-4ca5-89f1-d574b8f5a8a6">Levante Bagre</option><option value="034e51bb-bb49-4303-abbf-3c993e02cd3b">Manchester City</option><option value="0ef22f3a-ec7c-4bd9-8a30-922f6b6a6788">Nariga FC</option><option value="d37c7891-c893-43c2-9c33-035fcd26a271">PSG</option><option value="e0af9ea5-b39c-4d53-be52-37b2491a0d7d">REAL CABANAS FC</option><option value="116af809-f693-4e9f-9744-2d950ca7e4cc">Real Madrid</option><option value="4a5dce1a-df3d-4131-8270-f663756866e4">Sociedade Kalça Esportiva</option></select>
+      <select id="transferClubFilter" onchange="render()" aria-label="Filtrar transferências por clube" style="padding:8px 11px;border-radius:10px;background:rgba(5,9,19,.85);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:700;max-width:190px"><option value="ALL">Todos os clubes (7)</option><option value="a756e390-c996-4e3a-a4ea-0605d92f6826">Barcelona</option><option value="0e239474-52b5-4da3-a818-dc4984f3c78f">Bayer de Munique</option><option value="68d64361-7104-489c-913c-5b808ec1e054">Drauzio Vrau Nelas</option><option value="382fa682-7203-4ca5-89f1-d574b8f5a8a6">Levante Bagre</option><option value="034e51bb-bb49-4303-abbf-3c993e02cd3b">Manchester City</option><option value="0ef22f3a-ec7c-4bd9-8a30-922f6b6a6788">Nariga FC</option><option value="d37c7891-c893-43c2-9c33-035fcd26a271">PSG</option><option value="e0af9ea5-b39c-4d53-be52-37b2491a0d7d">REAL CABANAS FC</option><option value="116af809-f693-4e9f-9744-2d950ca7e4cc">Real Madrid</option><option value="4a5dce1a-df3d-4131-8270-f663756866e4">Sociedade Kalça Esportiva</option></select>
      </div>
      <div class="searchbar"><span>⌕</span><input id="transferSearch" type="search" placeholder="Buscar jogador ou clube nas transferências..." autocomplete="off" aria-label="Buscar transferências"></div>
      <div id="transferHistory"></div>
@@ -1414,7 +1414,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
      <div><h2>Jogos &amp; Resultados</h2><div class="sub">Filtre por rodada, acompanhe os resultados e consulte gols, assistências e cartões.</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
       
-       <button class="btn cyan sm" id="autoFiveClubsBtn" onclick="generateFiveClubsFirstLegResults()">⚡ Gerar Jogos de Ida (5 Clubes)</button>
+       <button class="btn cyan sm" id="autoFiveClubsBtn" onclick="generateFiveClubsFirstLegResults()">⚡ Simular Jogos Faltantes (5 Clubes)</button>
       <button class="btn secondary sm" onclick="openDrawModal()">🎲 Sortear Tabela</button>
       <button class="btn sm" onclick="openMatchModal(null)">+ Jogo Avulso</button>
      </div>
@@ -1426,8 +1426,8 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     <div id="roundDatesStrip" class="round-pills-strip"><button type="button" class="round-pill-btn active" onclick="selectRoundFilter('ALL')">Todas (90)</button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(1)">R1 <span class="round-pill-date">• 30/11</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(2)">R2 <span class="round-pill-date">• 07/12</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(3)">R3 <span class="round-pill-date">• 14/12</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(4)">R4 <span class="round-pill-date">• 21/12</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(5)">R5 <span class="round-pill-date">• 28/12</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(6)">R6 <span class="round-pill-date">• 04/01</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(7)">R7 <span class="round-pill-date">• 11/01</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(8)">R8 <span class="round-pill-date">• 18/01</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(9)">R9 <span class="round-pill-date">• 25/01</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(10)">R10 <span class="round-pill-date">• 01/02</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(11)">R11 <span class="round-pill-date">• 08/02</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(12)">R12 <span class="round-pill-date">• 15/02</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(13)">R13 <span class="round-pill-date">• 22/02</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(14)">R14 <span class="round-pill-date">• 01/03</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(15)">R15 <span class="round-pill-date">• 08/03</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(16)">R16 <span class="round-pill-date">• 15/03</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(17)">R17 <span class="round-pill-date">• 22/03</span></button><button type="button" class="round-pill-btn " onclick="selectRoundFilter(18)">R18 <span class="round-pill-date">• 29/03</span></button></div>
     <div id="matchRoundBanner" class="round-info-banner hidden"></div>
     <div class="tabs">
-     <button class="active" onclick="setMatchTab('scheduled',this)">📅 Próximos Jogos (<span id="cntSched">36</span>)</button>
-     <button onclick="setMatchTab('played',this)">✅ Realizados (<span id="cntPlayed">54</span>)</button>
+     <button class="active" onclick="setMatchTab('scheduled',this)">📅 Próximos Jogos (<span id="cntSched">18</span>)</button>
+     <button onclick="setMatchTab('played',this)">✅ Realizados (<span id="cntPlayed">72</span>)</button>
     </div>
     <div id="matchesScheduled" class="card"></div>
     <div id="matchesPlayed" class="card hidden"></div>
@@ -1452,10 +1452,10 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     </div>
 
     <div class="grid stats">
-     <div class="card stat"><label>CAIXA DISPONÍVEL</label><strong id="fCash">R$ 5.215.302.887</strong><small id="fCashSub">Soma do caixa de todos os clubes</small></div>
-     <div class="card stat"><label>RECEITAS</label><strong id="fIncome" class="accent">R$ 238.501.316</strong><small>Bilheteria, gols, assist., prêmios</small></div>
-     <div class="card stat"><label>DESPESAS</label><strong id="fExpense" class="danger-txt">R$ 600.058.479</strong><small>Folha 0,05%, cartões, blindagem</small></div>
-     <div class="card stat"><label>LUCRO / PREJUÍZO LÍQUIDO</label><strong id="fNetProfit" class="danger-txt">R$ -361.557.163</strong><small id="fPayrollSub">Folha/jogo (0,05%): R$ 18.187.023</small></div>
+     <div class="card stat"><label>CAIXA DISPONÍVEL</label><strong id="fCash">R$ 5.235.768.527</strong><small id="fCashSub">Soma do caixa de todos os clubes</small></div>
+     <div class="card stat"><label>RECEITAS</label><strong id="fIncome" class="accent">R$ 371.112.886</strong><small>Bilheteria, gols, assist., prêmios</small></div>
+     <div class="card stat"><label>DESPESAS</label><strong id="fExpense" class="danger-txt">R$ 710.025.339</strong><small>Folha 0,05%, cartões, blindagem</small></div>
+     <div class="card stat"><label>LUCRO / PREJUÍZO LÍQUIDO</label><strong id="fNetProfit" class="danger-txt">R$ -338.912.453</strong><small id="fPayrollSub">Folha/jogo (0,05%): R$ 18.187.023</small></div>
     </div>
 
     <div class="card" style="margin-bottom:14px">
@@ -7836,17 +7836,18 @@ async function saveClub(){
    E PERMISSÃO PARA CADA CLUBE ALTERAR A FOTO DE CADA JOGADOR
    ========================================================================= */
 
-const FIVE_CLUBS_ALIASES = [
+const AUTO_SIMULATION_CLUB_ALIASES = [
   'real madrid', 'madrid',
   'barcelona', 'fc barcelona', 'barca',
   'manchester city', 'man city', 'city',
   'psg', 'paris saint-germain', 'paris saint germain', 'paris',
-  'bayer', 'bayern', 'bayern munchen', 'bayern de munique', 'bayer leverkusen'
+  'bayer', 'bayern', 'bayern munchen', 'bayern de munique', 'bayer leverkusen',
+  'nariga fc', 'narigas', 'nariga'
 ];
 
 function isTargetFiveClub(clubName){
   const cn = norm(clubName);
-  return FIVE_CLUBS_ALIASES.some(alias => cn === alias || cn.includes(alias));
+  return AUTO_SIMULATION_CLUB_ALIASES.some(alias => cn === norm(alias) || cn.includes(norm(alias)));
 }
 
 function canEditPlayerPhoto(player){
@@ -8329,16 +8330,17 @@ async function runFixtureDraw(){ return runLocked('draw', async () => {
 }); }
 
 
-/* GERAÇÃO CONTROLADA DOS JOGOS DE IDA DOS CINCO CLUBES PRINCIPAIS */
+/* SIMULAÇÃO CONTROLADA DE TODOS OS JOGOS FALTANTES DOS CLUBES AUTORIZADOS */
 const AUTO_RESULT_CLUB_ALIASES = {
   'barcelona': ['barcelona','fc barcelona','barca'],
   'real madrid': ['real madrid','madrid'],
   'manchester city': ['manchester city','man city','city'],
   'bayer de munique': ['bayer de munique','bayern de munique','bayern munich','bayern munchen','fc bayern munchen'],
-  'psg': ['psg','paris saint-germain','paris saint germain','paris']
+  'psg': ['psg','paris saint-germain','paris saint germain','paris'],
+  'nariga': ['nariga','nariga fc','narigas']
 };
 const AUTO_RESULT_EXCLUDED_OPPONENTS = [
-  'drauzio vrau nelas','sociedade kalca esportiva','levante bagre','nariga fc','real cabanas fc'
+  'drauzio vrau nelas','sociedade kalca esportiva','levante bagre','real cabanas fc'
 ];
 function resolveAutoResultClub(clubName){
   const n = norm(clubName);
@@ -8385,21 +8387,23 @@ function simulateMatchScore(homeClubId, awayClubId){
   return {homeGoals,awayGoals,events:simulateClubGoals(hs,as,homeClubId,awayClubId,homeGoals,awayGoals)};
 }
 async function generateFiveClubsFirstLegResults(){
-  return runLocked('auto-five-clubs-first-leg', async()=>{
+  return runLocked('auto-approved-clubs-all-legs', async()=>{
     if(!isAdmin()) return toast('Apenas o ADM pode gerar resultados automaticamente.');
     if(!league?.id || !season?.id) return toast('Nenhuma temporada ativa encontrada.');
-    const firstLegLastRound = Math.floor(clubs.length-1);
     const targets = new Set(clubs.filter(c=>resolveAutoResultClub(c.name)).map(c=>c.id));
-    if(targets.size < 5) return toast('Não encontrei os cinco clubes esperados. Confira os nomes dos clubes na liga.');
+    if(targets.size < 6) return toast('Não encontrei os seis clubes esperados (Barcelona, Real Madrid, Manchester City, Bayer de Munique, PSG e Nariga FC). Confira os nomes dos clubes na liga.');
+    // Ida e volta: considera qualquer rodada, mas somente partidas sem placar.
+    // Nenhum confronto contra os clubes reservados para lançamento manual é alterado.
     const pending = matches.filter(m=>{
-      if(m.season_id!==season.id || m.status==='played' || m.home_goals!==null) return false;
-      if(!Number.isInteger(Number(m.round_number)) || Number(m.round_number)<1 || Number(m.round_number)>firstLegLastRound) return false;
+      if(m.season_id!==season.id || m.status==='played') return false;
+      if(m.home_goals!==null && m.home_goals!==undefined) return false;
+      if(m.away_goals!==null && m.away_goals!==undefined) return false;
       const home=clubs.find(c=>c.id===m.home_club_id), away=clubs.find(c=>c.id===m.away_club_id);
       if(!home || !away || isManualResultOpponent(home.name) || isManualResultOpponent(away.name)) return false;
       return targets.has(home.id) || targets.has(away.id);
-    }).sort((a,b)=>(a.round_number||0)-(b.round_number||0)||(a.match_order||0)-(b.match_order||0));
-    if(!pending.length) return toast('Não há jogos de ida pendentes entre os cinco clubes. Os confrontos contra os cinco clubes reservados foram ignorados.');
-    if(!confirm(`Serão simulados ${pending.length} jogo(s) de ida ainda pendentes entre os cinco clubes. Placar, gols e assistências serão gravados. Deseja continuar?`)) return;
+    }).sort((a,b)=>(Number(a.round_number)||0)-(Number(b.round_number)||0)||(Number(a.match_order)||0)-(Number(b.match_order)||0));
+    if(!pending.length) return toast('Não há jogos faltantes elegíveis dos clubes autorizados. Os confrontos contra Drauzio Vrau Nelas, Sociedade Kalça Esportiva, Levante Bagre e REAL CABANAS FC foram preservados para lançamento manual.');
+    if(!confirm(`Serão simulados ${pending.length} jogo(s) faltantes dos clubes autorizados, em qualquer rodada (ida ou volta). Partidas já realizadas e confrontos contra os quatro clubes reservados serão preservados. Placar, gols e assistências serão gravados. Deseja continuar?`)) return;
     const btn=$('autoFiveClubsBtn'); if(btn) btn.disabled=true;
     let completed=0;
     try{
@@ -8413,13 +8417,13 @@ async function generateFiveClubsFirstLegResults(){
         });
         if(error) throw new Error(`Falha em ${clubs.find(c=>c.id===match.home_club_id)?.name} x ${clubs.find(c=>c.id===match.away_club_id)?.name}: ${error.message}`);
         await processMatchWages(match.id,match.home_club_id,match.away_club_id);
-        await ensureMatchBilheteriaAndBonuses(match.id,match.home_club_id,match.away_club_id,`auto-first-leg-${match.id}`);
+        await ensureMatchBilheteriaAndBonuses(match.id,match.home_club_id,match.away_club_id,`auto-missing-five-clubs-${match.id}`);
         completed++;
         toast(`Resultados registrados: ${completed}/${pending.length}`);
       }
       await loadAll();
       await sincronizarRecalcularTodosCaixas(true);
-      toast(`Concluído! ${completed} jogo(s) de ida registrados com gols e assistências.`);
+      toast(`Concluído! ${completed} jogo(s) faltantes registrados com gols e assistências.`);
     }catch(error){
       await loadAll();
       toast(`Processo interrompido após ${completed} jogo(s). ${error.message}`);
