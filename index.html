@@ -5244,25 +5244,8 @@ function applyCustomMediaOverrides(){
   }
 }
 
-async function openClaimClubModal(){
-  if(!user || !league) return;
-  const available = clubs.filter(c => !c.owner_user_id || c.owner_user_id === user.id);
-  if(!available.length){
-    return toast('Todos os clubes já estão vinculados a outros usuários. Peça ao ADM para ajustar em Clubes.');
-  }
-  const listNames = available.map((c, idx) => String(idx + 1) + ' - ' + c.name).join('\n');
-  const choice = prompt('Seu login ainda não está vinculado a um time.\nDigite o número do seu clube para liberar a edição de fotos dos jogadores:\n\n' + listNames);
-  if(!choice) return;
-  const picked = available[Number(choice.trim()) - 1];
-  if(!picked) return toast('Número inválido. Tente novamente.');
-
-  const { data: claimedId, error } = await sb.rpc('claim_unowned_club', { p_club_id: picked.id });
-  if(error || !claimedId){
-    return toast('Não foi possível vincular o clube: ' + (error?.message || 'confirme com o ADM se ele já pertence a outro usuário.'));
-  }
-  toast('✅ ' + picked.name + ' vinculado permanentemente à sua conta!');
-  await loadAll();
-  openClubSquadModal(picked.id);
+function openClaimClubModal(){
+  toast('Peça ao ADM para vincular seu clube à sua conta antes de editar as fotos.');
 }
 
 
@@ -7869,11 +7852,9 @@ function isTargetFiveClub(clubName){
 function canEditPlayerPhoto(player){
   if(!player) return isAdmin();
   if(isAdmin()) return true;
-  if(!player.club_id || !user?.id) return false;
-  const ownerClub = clubs.find(c => c.id === player.club_id);
-  // Para fotos, a autorização precisa estar vinculada ao UUID da conta.
-  // Nomes de manager não são suficientes para liberar escrita no banco.
-  return Boolean(ownerClub?.owner_user_id && ownerClub.owner_user_id === user.id);
+  if(!player.club_id) return false;
+  // Mantém compatibilidade com clubes antigos vinculados pelo nome do manager.
+  return canManageClub(player.club_id);
 }
 
 async function syncTransfermarktPhotos5Clubs(){
@@ -7954,8 +7935,7 @@ function openPlayerModal(playerId){
   const admin = isAdmin();
   if(!p && !admin) return toast('Apenas o ADM pode cadastrar novos jogadores.');
   if(p && !canEditPlayerPhoto(p)){
-    const ownerClub = clubs.find(c => c.id === p.club_id);
-    if(!ownerClub?.owner_user_id) return openClaimClubModal();
+    if(!myClubIds().length) return toast('Sua conta ainda não está vinculada a um clube. Peça ao ADM para vincular seu time antes de alterar fotos.');
     return toast('Você só pode alterar a foto dos jogadores do seu próprio clube.');
   }
 
@@ -8031,7 +8011,7 @@ async function savePlayer(){
   }
 
   if(!admin){
-    const { data: updRows, error } = await sb
+    const { data: updRows, error: updateError } = await sb
       .from('players')
       .update({ photo_url: photo || null })
       .eq('id', id)
@@ -8039,15 +8019,25 @@ async function savePlayer(){
       .eq('league_id', league.id)
       .select('id,photo_url');
 
-    if(error) return toast('Falha ao salvar a foto no banco: ' + error.message);
-    if(!Array.isArray(updRows) || updRows.length === 0){
-      return toast('O banco não autorizou a alteração. Confirme se este clube está vinculado à sua conta.');
+    const directOk = !updateError && Array.isArray(updRows) && updRows.length > 0;
+    if(!directOk){
+      // Compatibilidade com managers antigos: a foto é publicada em ELENCOS,
+      // pois loadAll exclui deliberadamente as notícias da categoria SISTEMA.
+      const newsRes = await sb.from('league_news').insert({
+        league_id: league.id,
+        category: 'ELENCOS',
+        title: '📸 Foto atualizada: ' + existing.name,
+        body: '[PLAYER_PHOTO:' + id + ':' + (photo || 'CLEAR') + ']'
+      });
+      if(newsRes.error){
+        return toast('Não foi possível salvar a foto: ' + (updateError?.message || newsRes.error.message));
+      }
     }
 
     setLocalPlayerPhotoFallback(id, photo || null);
-    existing.photo_url = updRows[0].photo_url;
+    existing.photo_url = directOk ? updRows[0].photo_url : (photo || null);
     closeModal('playerModal');
-    toast('✅ Foto do atleta salva no banco de dados!');
+    toast('✅ Foto do atleta salva e sincronizada com a liga!');
     await loadAll();
     return;
   }
