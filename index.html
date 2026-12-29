@@ -1055,6 +1055,33 @@ tr:last-child td{border:0}
 .tactic-bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
 .tactic-bench-item{background:#071426;border:1px solid #ffffff12;border-radius:9px;padding:7px;font-size:10px;display:flex;justify-content:space-between;gap:5px}
 .tactic-rating{font-family:'Teko',sans-serif;font-size:21px;color:#a9d2ff}
+
+/* COPAS — HERO DE LANÇAMENTO */
+.cups-hero{position:relative;isolation:isolate;overflow:hidden;min-height:510px;border-radius:25px;border:1px solid rgba(103,174,255,.28);background:radial-gradient(ellipse at 78% 18%,rgba(30,128,92,.42),transparent 38%),linear-gradient(118deg,#071426 0%,#0b2740 48%,#071a2b 100%);box-shadow:0 24px 65px rgba(0,0,0,.32);padding:clamp(24px,5vw,54px);display:flex;align-items:center}
+.cups-pitch{position:absolute;z-index:-1;inset:0;opacity:.19;background:linear-gradient(90deg,transparent 49.8%,#c9ffe5 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#c9ffe5 50%,transparent 50.2%);background-size:100% 100%;mask-image:linear-gradient(90deg,transparent,#000 75%);pointer-events:none}
+.cups-pitch:before{content:"";position:absolute;width:390px;height:390px;border:2px solid #b5f6d7;border-radius:50%;right:-80px;top:50%;transform:translateY(-50%);box-shadow:inset 0 0 0 75px transparent}
+.cups-content{position:relative;z-index:2;max-width:690px}
+.cups-eyebrow{display:flex;align-items:center;gap:9px;color:#9bd9c0;font-size:10px;font-weight:950;letter-spacing:2px}
+.cups-live-dot{width:8px;height:8px;border-radius:50%;background:#4af0a0;box-shadow:0 0 13px #4af0a0;animation:cupsPulse 1.5s infinite}
+.cups-kicker{margin-top:35px;color:#ffd779;font-size:11px;font-weight:950;letter-spacing:4px}
+.cups-content h2{font-size:clamp(37px,7vw,76px);line-height:.94;letter-spacing:-2px;font-weight:1000;margin:13px 0 18px;color:#fff;text-shadow:0 5px 25px #0008}
+.cups-content h2 em{font-style:normal;color:#9df0c5}
+.cups-description{max-width:510px;color:#c0d5e6;font-size:14px;line-height:1.7;margin:0 0 25px}
+.cups-count-label{font-size:9px;letter-spacing:2px;font-weight:950;color:#ffda8b;margin-bottom:12px}
+.cups-countdown{display:flex;align-items:center;gap:clamp(6px,2vw,15px)}
+.cups-countdown>div{min-width:clamp(55px,10vw,83px);padding:12px 9px 10px;border:1px solid rgba(173,224,255,.25);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));text-align:center;box-shadow:inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.cups-countdown strong{display:block;color:#fff;font-size:clamp(25px,5vw,39px);font-variant-numeric:tabular-nums;line-height:1.1}
+.cups-countdown span{display:block;margin-top:5px;color:#9bb7cb;font-size:8px;font-weight:900;letter-spacing:1.6px}
+.cups-countdown>b{color:#7bd9b0;font-size:25px}
+.cups-foot{margin-top:24px;color:#b4cbd9;font-size:11px;font-weight:800;letter-spacing:.5px}
+.cups-foot span{margin-right:7px}
+.cups-bottomline{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:15px 25px;border-top:1px solid rgba(173,224,255,.13);color:#7393aa;font-size:8px;font-weight:900;letter-spacing:1.7px}
+.cups-bottomline b{color:#b9e8d0}
+.cups-orb{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 18px 25px #0008)}
+.cups-orb-one{right:12%;top:18%;font-size:clamp(85px,15vw,175px);opacity:.19;transform:rotate(-18deg)}
+.cups-orb-two{right:7%;bottom:16%;font-size:clamp(65px,10vw,115px);opacity:.28;transform:rotate(12deg)}
+@keyframes cupsPulse{50%{opacity:.45;transform:scale(.78);box-shadow:0 0 3px #4af0a0}}
+@media(max-width:600px){.cups-hero{min-height:490px;padding:24px 18px 65px;border-radius:18px}.cups-kicker{margin-top:28px;letter-spacing:2.5px}.cups-content h2{letter-spacing:-1px}.cups-description{font-size:12px;max-width:95%}.cups-orb-one{right:-5%;top:10%;font-size:105px}.cups-orb-two{right:2%;bottom:13%;font-size:75px}.cups-bottomline{padding:12px 14px;font-size:7px;letter-spacing:1px}.cups-countdown{gap:5px}.cups-countdown>div{min-width:0;flex:1;padding:10px 4px}.cups-countdown>b{font-size:17px}}
 @media(max-width:390px){.club-profile-photo{width:68px;height:68px;flex-basis:68px}.club-profile-name{font-size:27px}.tactic-panel{padding:8px}.tactic-slot{width:55px}.tactic-shirt{width:25px;height:25px}}
 
 </style>
@@ -1234,6 +1261,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   <nav class="nav" id="nav">
    <button class="" data-page="dashboard">▦ &nbsp; Início &amp; Ao Vivo</button>
    <button data-page="standings" class="">🏆 &nbsp; Classificação &amp; Stats</button>
+    <button data-page="cups" class="">🏆 &nbsp; Copas</button>
    <button data-page="champions" class="">🏅 &nbsp; Campeões</button>
    <button data-page="market" class="">⇄ &nbsp; Mercado &amp; Multas</button>
    <button data-page="clubs" class="">◈ &nbsp; Clubes &amp; Elencos</button>
@@ -1354,6 +1382,30 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     <div id="tab-assists" class="card hidden">
      <div class="cardhead"><div><h2>Líderes em Assistências do Campeonato</h2><div class="sub">Disputa geral entre todos os clubes • +3% no passe ao fim da temporada</div></div><span class="tag cyan" id="assistPrizeBadge">Prêmio: R$ 15.000.000</span></div>
      <div id="assistsList"></div>
+    </div>
+   </section>
+
+   <!-- COPAS -->
+   <section class="section" id="cups">
+    <div class="cups-hero" id="cupsHero">
+     <div class="cups-pitch" aria-hidden="true"></div>
+     <div class="cups-orb cups-orb-one" aria-hidden="true">⚽</div>
+     <div class="cups-orb cups-orb-two" aria-hidden="true">🏆</div>
+     <div class="cups-content">
+      <div class="cups-eyebrow"><span class="cups-live-dot"></span> MASTER LIGA 2.0 • NOVA COMPETIÇÃO</div>
+      <div class="cups-kicker">A GLÓRIA ESPERA POR VOCÊ</div>
+      <h2 id="cupsHeadline">TORNEIO EM BREVE<br><em>DISPONÍVEL</em></h2>
+      <p class="cups-description">Prepare seu clube. Uma nova disputa está chegando para escrever mais um capítulo da história da liga.</p>
+      <div class="cups-count-label">LANÇAMENTO OFICIAL • SEGUNDA-FEIRA ÀS 19:30</div>
+      <div class="cups-countdown" id="cupsCountdown" aria-live="polite">
+       <div><strong id="cupsDays">00</strong><span>DIAS</span></div><b>:</b>
+       <div><strong id="cupsHours">00</strong><span>HORAS</span></div><b>:</b>
+       <div><strong id="cupsMinutes">00</strong><span>MIN</span></div><b>:</b>
+       <div><strong id="cupsSeconds">00</strong><span>SEG</span></div>
+      </div>
+      <div class="cups-foot"><span>🏟️</span> A bola vai rolar. Fique ligado!</div>
+     </div>
+     <div class="cups-bottomline"><span>COMPETIÇÃO • ESTRATÉGIA • GLÓRIA</span><span>ML 2.0 <b>CHAMPIONS EDITION</b></span></div>
     </div>
    </section>
 
@@ -1568,6 +1620,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   <button class="" data-page="dashboard"><span>▦</span>Início</button>
   <button data-page="standings" class=""><span>🏆</span>Tabela</button>
   <button data-page="champions" class=""><span>🏅</span>Campeões</button>
+  <button data-page="cups" class=""><span>🏆</span>Copas</button>
   <button data-page="market" class=""><span>⇄</span>Mercado</button>
   <button data-page="clubs" class=""><span>◈</span>Clubes</button>
   <button data-page="matches" class=""><span>⚽</span>Jogos</button>
@@ -6508,6 +6561,7 @@ function go(page){
     news: ['Plantão ao Vivo', 'Todas as movimentações e placares.'],
     standings: ['Classificação & Stats', 'Tabela, artilharia e assistências.'],
     champions: ['Hall dos Campeões', 'O pódio e a história das temporadas.'],
+    cups: ['Copas', 'Novos torneios e disputas especiais da liga.'],
     market: ['Mercado da Bola', 'Multas rescisórias, blindagem e trocas.'],
     clubs: ['Clubes & Elencos', 'Caixas disponíveis e planteis.'],
     matches: ['Jogos & Resultados', 'Tabela sorteada e placares.'],
@@ -11878,5 +11932,40 @@ html{scroll-behavior:smooth} body{background-color:var(--ml-ink);background-imag
 @media(max-width:380px){.ml-hero h2{font-size:45px} .ml-hero-stamp{display:none} .ml-heading-mark{display:none} .ml-stat-icon{width:24px;height:24px}}
 </style>
 
+
+<script>
+(function initCupsCountdown(){
+ const $id = id => document.getElementById(id);
+ function nextMonday1930(){
+  const now = new Date();
+  const target = new Date(now);
+  let daysUntilMonday = (8 - now.getDay()) % 7;
+  target.setDate(now.getDate() + daysUntilMonday);
+  target.setHours(19,30,0,0);
+  if(target.getTime() <= now.getTime()) target.setDate(target.getDate()+7);
+  return target;
+ }
+ let releaseAt = nextMonday1930();
+ function tick(){
+  const now = new Date();
+  let diff = Math.max(0, releaseAt.getTime()-now.getTime());
+  if(diff===0){
+   const headline=$id('cupsHeadline');
+   if(headline) headline.innerHTML='TORNEIO <em>DISPONÍVEL</em>';
+   const label=document.querySelector('.cups-count-label');
+   if(label) label.textContent='A HORA CHEGOU • O TORNEIO ESTÁ LIBERADO';
+   ['cupsDays','cupsHours','cupsMinutes','cupsSeconds'].forEach(id=>{if($id(id))$id(id).textContent='00';});
+   return;
+  }
+  const day=Math.floor(diff/86400000); diff%=86400000;
+  const hour=Math.floor(diff/3600000); diff%=3600000;
+  const minute=Math.floor(diff/60000); diff%=60000;
+  const second=Math.floor(diff/1000);
+  const vals=[['cupsDays',day],['cupsHours',hour],['cupsMinutes',minute],['cupsSeconds',second]];
+  vals.forEach(([id,v])=>{if($id(id))$id(id).textContent=String(v).padStart(2,'0');});
+ }
+ tick(); setInterval(tick,1000);
+})();
+</script>
 
 </body></html>
