@@ -7002,23 +7002,25 @@ function evaluateSponsorMission(mission, clubId, rowsCache){
       break;
     }
     case 'defesa_aco': {
-      if(totalPlanned < 10){
+      // A meta considera os 10 primeiros jogos do calendário do clube.
+      // Assim que sofrer mais de 5 gols nesses jogos, ela já é impossível:
+      // partidas futuras não podem apagar gols já sofridos.
+      const first10Fixtures = clubMatches.slice(0, 10);
+      const first10Played = first10Fixtures.filter(m => m.status === 'played' && m.home_goals !== null);
+      const first10Conceded = first10Played.reduce((sum, m) => {
+        const isHome = m.home_club_id === clubId;
+        return sum + Number(isHome ? m.away_goals : m.home_goals);
+      }, 0);
+
+      current = first10Played.length;
+      extraNote = `${first10Conceded}/5 gols sofridos`;
+
+      if(first10Conceded > 5){
         failed = true;
-        current = gameRecords.length;
-      } else if(gameRecords.length >= 10){
-        for(let i = 0; i <= gameRecords.length - 10; i++){
-          const conceded = gameRecords.slice(i, i + 10).reduce((a, g) => a + g.ga, 0);
-          if(conceded <= 5) achieved = true;
-        }
-        const last10Conceded = gameRecords.slice(-10).reduce((a, g) => a + g.ga, 0);
-        current = 10;
-        extraNote = `${last10Conceded}/5 gols sofridos`;
-        if(!achieved && rem === 0) failed = true;
-      } else {
-        const conceded = gameRecords.reduce((a, g) => a + g.ga, 0);
-        current = gameRecords.length;
-        extraNote = `${conceded}/5 gols sofridos`;
-        if(totalPlanned === 10 && conceded > 5) failed = true;
+      } else if(first10Fixtures.length < 10){
+        failed = true;
+      } else if(first10Played.length === 10){
+        achieved = true;
       }
       break;
     }
