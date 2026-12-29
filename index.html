@@ -1143,8 +1143,10 @@ td{border-bottom-color:rgba(145,180,222,.08)}
 .modal{background:linear-gradient(170deg,#142B4E,#071329);border-color:rgba(112,182,255,.32)}
 .toast{background:linear-gradient(120deg,#3C91FF,#1E62D0);color:#fff}
 .searchbar:focus-within{border-color:#4B9BFF;box-shadow:0 0 0 3px rgba(40,120,240,.12)}
-/* Janela de transferências e elementos de destaque */
-.market-transfer-hero{--window-accent:#4B9BFF!important;border-color:rgba(112,182,255,.42)!important}
+/* Janela de transferências: mantém o banner e alterna apenas a cor por estado */
+.market-transfer-hero.is-open{--window-accent:#4B9BFF!important;border-color:rgba(112,182,255,.48)!important}
+.market-transfer-hero.is-closed{--window-accent:#fb455d!important;border-color:rgba(251,69,93,.52)!important}
+.market-transfer-status-lock{font-size:16px;line-height:1;filter:drop-shadow(0 0 5px rgba(251,69,93,.45))}
 .stat-pill-rank.green,.stat-pill-rank.cyan{background:rgba(40,120,240,.15);color:#A9D2FF;border-color:rgba(80,155,245,.3)}
 .pos-group-title{color:#A9D2FF;border-bottom-color:rgba(145,180,222,.17)}
 /* Barra inferior e adaptação mobile */
@@ -1378,7 +1380,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
       <h2 class="market-transfer-title" id="marketTransferWindowTitle">MERCADO FECHADO</h2>
       <p class="market-transfer-desc" id="marketTransferWindowDescription">Negociações, propostas, dispensas e pagamentos de multas estão temporariamente bloqueados.</p>
      </div>
-     <div class="market-transfer-status"><span class="market-transfer-status-dot"></span><span id="marketTransferWindowStatus">NEGOCIAÇÕES BLOQUEADAS</span></div>
+     <div class="market-transfer-status"><span id="marketTransferStatusIcon" class="market-transfer-status-dot" aria-hidden="true"></span><span id="marketTransferWindowStatus">NEGOCIAÇÕES BLOQUEADAS</span></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px">
      <div class="searchbar" style="margin:0"><span>⌕</span><input id="playerSearch" type="search" placeholder="Buscar atleta por nome ou posição..." autocomplete="off" aria-label="Buscar atletas"></div>
@@ -5850,6 +5852,11 @@ function updateMarketTransferWindowBanner(isOpen){
     ? 'Negociações, propostas, dispensas e pagamentos de multas liberados para os clubes.'
     : 'Negociações, propostas, dispensas e pagamentos de multas estão temporariamente bloqueados.';
   $('marketTransferWindowStatus').textContent = isOpen ? 'NEGOCIAÇÕES LIBERADAS' : 'NEGOCIAÇÕES BLOQUEADAS';
+  const statusIcon = $('marketTransferStatusIcon');
+  if(statusIcon){
+    statusIcon.className = isOpen ? 'market-transfer-status-dot' : 'market-transfer-status-lock';
+    statusIcon.textContent = isOpen ? '' : '🔒';
+  }
 }
 
 function render(){
