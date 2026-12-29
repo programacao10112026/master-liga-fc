@@ -47,6 +47,37 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .hidden{display:none!important}
 .display-font{font-family:'Teko',sans-serif;letter-spacing:.6px;line-height:1}
 
+
+/* HALL DOS CAMPEÕES — IDENTIDADE VISUAL DE PREMIAÇÃO */
+.champions-hero{position:relative;display:flex;align-items:center;gap:18px;min-height:190px;padding:22px 24px;margin-bottom:18px;border:1px solid rgba(230,190,95,.42);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,rgba(217,164,65,.2),transparent 38%),linear-gradient(115deg,#101b32 0%,#0b1427 55%,#201b24 100%);box-shadow:0 18px 45px rgba(0,0,0,.36)}
+.champions-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.018) 19px 20px);pointer-events:none}
+.champions-hero-art{font-size:clamp(64px,10vw,112px);filter:drop-shadow(0 10px 18px rgba(226,175,76,.3));z-index:1}
+.champions-hero-copy{z-index:1}.champions-kicker,.champion-eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#e8c77c}
+.champions-hero h2{font-family:'Teko',sans-serif;font-size:clamp(32px,6vw,52px);letter-spacing:2px;line-height:.95;margin:8px 0;color:#fff;text-shadow:0 3px 22px rgba(229,181,88,.2)}
+.champions-hero p{margin:8px 0 0;color:#cbd5e1;font-size:12px;max-width:420px}
+.champions-hero-mark{margin-left:auto;z-index:1;text-align:right;color:rgba(255,255,255,.42);font-size:9px;font-weight:900;letter-spacing:3px;line-height:1.4}
+.champions-hero-mark b{font-family:'Teko',sans-serif;font-size:24px;line-height:.9;color:#e8c77c;letter-spacing:1px}
+.champions-gallery{display:grid;gap:14px}
+.champion-season-card{position:relative;overflow:hidden;border:1px solid rgba(230,190,95,.24);border-radius:19px;padding:16px;background:linear-gradient(155deg,rgba(22,33,56,.96),rgba(8,14,27,.98));box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.champion-season-card:after{content:"";position:absolute;right:-65px;top:-95px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(232,199,124,.12);box-shadow:0 0 0 22px rgba(232,199,124,.025),0 0 0 44px rgba(232,199,124,.018);pointer-events:none}
+.champion-season-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.champion-season-index{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#9fb4d0}
+.champion-season-main{display:flex;align-items:center;gap:14px;padding:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.champion-trophy{font-size:46px;filter:drop-shadow(0 6px 12px rgba(232,185,85,.35))}
+.champion-season-main h3{font-family:'Teko',sans-serif;font-size:32px;line-height:1;margin:4px 0;color:#f7e2a9;letter-spacing:.5px}
+.champion-season-main p{margin:0;color:#9caec4;font-size:10px}
+.champion-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:9px;padding-top:14px}
+.champion-place{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:12px 7px;border-radius:13px;background:rgba(4,9,19,.65);border:1px solid rgba(255,255,255,.07)}
+.champion-place.place-1{padding-top:18px;padding-bottom:18px;border-color:rgba(230,190,95,.45);background:linear-gradient(180deg,rgba(217,164,65,.16),rgba(4,9,19,.8))}
+.champion-medal{font-size:21px}
+.champion-crest{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#1c2b46,#0a1221);border:1px solid rgba(230,190,95,.26);overflow:hidden;color:#f2d58f;font-weight:900;font-size:11px}
+.champion-place.place-1 .champion-crest{width:64px;height:64px;border-color:rgba(230,190,95,.58);box-shadow:0 0 22px rgba(230,190,95,.12)}
+.champion-crest img{width:100%;height:100%;object-fit:contain;padding:6px}
+.champion-place-label{font-size:8px;font-weight:900;letter-spacing:1px;color:#d9c18c}
+.champion-place b{font-size:11px;line-height:1.3;overflow-wrap:anywhere;color:#f8fafc}
+.champion-place small{font-size:9px;color:#9aabc1}
+@media(max-width:520px){.champions-hero{min-height:155px;padding:17px 14px;gap:10px}.champions-hero-art{font-size:58px}.champions-hero-mark{display:none}.champions-hero h2{font-size:35px}.champion-season-card{padding:12px}.champion-place{padding:9px 4px}.champion-crest{width:44px;height:44px}.champion-place.place-1 .champion-crest{width:52px;height:52px}.champion-place b{font-size:10px}}
+
 /* PREMIUM AUTH SCREEN */
 .authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .auth{
@@ -1197,6 +1228,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   <nav class="nav" id="nav">
    <button class="" data-page="dashboard">▦ &nbsp; Início &amp; Ao Vivo</button>
    <button data-page="standings" class="">🏆 &nbsp; Classificação &amp; Stats</button>
+   <button data-page="champions" class="">🏅 &nbsp; Campeões</button>
    <button data-page="market" class="">⇄ &nbsp; Mercado &amp; Multas</button>
    <button data-page="clubs" class="">◈ &nbsp; Clubes &amp; Elencos</button>
    <button data-page="matches" class="">⚽ &nbsp; Jogos &amp; Resultados</button>
@@ -1317,6 +1349,17 @@ td{border-bottom-color:rgba(145,180,222,.08)}
      <div class="cardhead"><div><h2>Líderes em Assistências do Campeonato</h2><div class="sub">Disputa geral entre todos os clubes • +3% no passe ao fim da temporada</div></div><span class="tag cyan" id="assistPrizeBadge">Prêmio: R$ 15.000.000</span></div>
      <div id="assistsList"></div>
     </div>
+   </section>
+
+   <!-- HALL DOS CAMPEÕES -->
+   <section class="section" id="champions">
+    <div class="champions-hero">
+     <div class="champions-hero-art" aria-hidden="true">🏆</div>
+     <div class="champions-hero-copy"><div class="champions-kicker">MASTER LIGA 2.0 • ETERNIZE SUA CONQUISTA</div><h2>HALL DOS CAMPEÕES</h2><p>Os clubes que fizeram história. Cada temporada deixa seu legado.</p></div>
+     <div class="champions-hero-mark">LEGENDS<br><b>NEVER<br>FADE</b></div>
+    </div>
+    <div class="cardhead"><div><h2>🏆 Galeria de campeões</h2><div class="sub">Campeão, vice e terceiro colocado de cada temporada encerrada.</div></div><span class="tag gold" id="championsCount">0 temporadas</span></div>
+    <div id="championsGallery" class="champions-gallery"><div class="empty">Nenhuma temporada encerrada registrada ainda.</div></div>
    </section>
 
    <!-- MERCADO DA BOLA -->
@@ -1479,7 +1522,9 @@ td{border-bottom-color:rgba(145,180,222,.08)}
        <div class="field"><label>Multa Cartão Amarelo (R$)</label><input id="cfgYellow" type="number"></div>
        <div class="field"><label>Multa Cartão Vermelho (R$)</label><input id="cfgRed" type="number"></div>
        <div class="field"><label>Bilheteria Jogo em Casa (R$)</label><input id="cfgStadium" type="number"></div>
-       <div class="field"><label>Prêmio Clube Campeão (R$)</label><input id="cfgChamp" type="number"></div>
+       <div class="field"><label>Prêmio Clube Campeão (R$)</label><input id="cfgChamp" type="number" min="0"></div>
+       <div class="field"><label>Prêmio 2º Lugar (R$)</label><input id="cfgRunnerUp" type="number" min="0"></div>
+       <div class="field"><label>Prêmio 3º Lugar (R$)</label><input id="cfgThirdPlace" type="number" min="0"></div>
        <div class="field"><label>Prêmio Artilheiro (R$)</label><input id="cfgScorer" type="number"></div>
        <div class="field"><label>Prêmio Líder Assistências (R$)</label><input id="cfgAssistPrize" type="number"></div>
       </div>
@@ -1516,6 +1561,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
  <div class="mobilebar" id="mobileNav">
   <button class="" data-page="dashboard"><span>▦</span>Início</button>
   <button data-page="standings" class=""><span>🏆</span>Tabela</button>
+  <button data-page="champions" class=""><span>🏅</span>Campeões</button>
   <button data-page="market" class=""><span>⇄</span>Mercado</button>
   <button data-page="clubs" class=""><span>◈</span>Clubes</button>
   <button data-page="matches" class=""><span>⚽</span>Jogos</button>
@@ -4785,18 +4831,6 @@ td{border-bottom-color:rgba(145,180,222,.08)}
   <div><span>FOLHA (0,05%)</span><strong class="cyan" id="sqClubPayroll">R$ 0</strong></div>
  </div>
  <div id="sqClubSponsors"></div>
- <div class="tactic-panel">
-  <div class="tactic-toolbar">
-   <div><div class="eyebrow" style="color:#8fc5ff">CENTRO TÁTICO</div><b style="font-size:13px">Escalação titular</b><div class="sub">Monte o time que será usado no EA SPORTS FC.</div></div>
-   <select id="tacticFormation" aria-label="Formação tática" onchange="changeTacticFormation(this.value)"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-3-2-1</option></select>
-  </div>
-  <div class="tactic-pitch" id="tacticPitch">
-   <div class="pitch-midline"></div><div class="pitch-circle"></div><div class="pitch-box top"></div><div class="pitch-box bottom"></div><div class="pitch-goal top"></div><div class="pitch-goal bottom"></div>
-   <div id="tacticSlots"></div>
-  </div>
-  <div class="tactic-foot"><span class="sub" id="tacticSummary">11 posições • escalação salva por clube</span><div style="display:flex;gap:6px"><button class="btn secondary sm" type="button" onclick="resetClubTactic()">↺ Limpar</button><button class="btn sm" type="button" onclick="saveClubTactic()">💾 Salvar escalação</button></div></div>
-  <div class="eyebrow" style="margin-top:12px">BANCO DE RESERVAS</div><div id="tacticBench" class="tactic-bench"></div>
- </div>
  <div id="sqPlayersByPos" style="max-height:52vh;overflow-y:auto;padding-right:2px;margin-top:8px"></div>
  <div class="modalfoot"><button type="button" class="btn secondary" onclick="closeModal('clubSquadModal')">Fechar</button></div>
 </div></div>
@@ -4817,7 +4851,7 @@ const SUPABASE_URL = 'https://wfglcfljgiguidaoolul.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmZ2xjZmxqZ2lndWlkYW9vbHVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDI1MDQsImV4cCI6MjExMDQxODUwNH0.O8nalwwGH5icfE--VTq3JQtRPtmptqL9opdxMsCwyHU';
 
 let sb = null, user = null, league = null, membership = null, season = null;
-let clubs = [], players = [], matches = [], matchEvents = [], transfers = [], proposals = [], ledger = [], seasons = [], members = [], news = [], sponsors = [], dismissals = [], channels = [];
+let clubs = [], players = [], matches = [], matchEvents = [], transfers = [], proposals = [], ledger = [], seasons = [], members = [], news = [], sponsors = [], dismissals = [], channels = [], champions = [];
 let authMode = 'login';
 let reloadTimer = null;
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -5042,7 +5076,8 @@ async function loadAll(){
     sb.from('league_news').select('*').eq('league_id', id).neq('category', 'SISTEMA').order('created_at', { ascending: false }).limit(500),
     sb.from('league_sponsors').select('*').eq('league_id', id).order('created_at', { ascending: false }),
     sb.from('league_news').select('*').eq('league_id', id).eq('category', 'SISTEMA').order('created_at', { ascending: false }),
-    sb.from('player_dismissals').select('*').eq('league_id', id)
+    sb.from('player_dismissals').select('*').eq('league_id', id),
+    sb.from('season_champions').select('*').eq('league_id', id).order('created_at', { ascending: false })
   ]);
   for(let i = 0; i < q.length; i++){
     if(q[i].error){ console.warn('Falha ao carregar dados da liga:', q[i].error); toast('Falha ao carregar dados: ' + q[i].error.message); }
@@ -5061,6 +5096,7 @@ async function loadAll(){
   news = [...(q[10].data || []), ...(q[12].data || [])].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
   sponsors = q[11].data || [];
   dismissals = q[13].data || [];
+  champions = q[14].data || [];
   applyCustomMediaOverrides();
   render();
   $('noLeague').classList.add('hidden');
@@ -5236,6 +5272,32 @@ async function openClaimClubModal(){
   toast(`✅ ${picked.name} vinculado à sua conta!`);
   await loadAll();
   openClubSquadModal(picked.id);
+}
+
+
+function renderChampionsGallery(){
+  const gallery = $('championsGallery');
+  const count = $('championsCount');
+  if(!gallery) return;
+  const ordered = [...champions].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  if(count) count.textContent = `${ordered.length} ${ordered.length===1?'temporada':'temporadas'}`;
+  if(!ordered.length){
+    gallery.innerHTML = '<div class="empty">🏆 Ainda não há campeões registrados. Encerre uma temporada para inaugurar o Hall dos Campeões.</div>';
+    return;
+  }
+  const medal = (place,name,logo,points) => `
+    <div class="champion-place place-${place}">
+      <div class="champion-medal">${place===1?'🥇':place===2?'🥈':'🥉'}</div>
+      <div class="champion-crest">${logo ? `<img src="${esc(logo)}" alt="" onerror="this.style.display='none'">` : `<span>${esc((name||'—').split(/\\s+/).map(x=>x[0]).join('').slice(0,3).toUpperCase())}</span>`}</div>
+      <div class="champion-place-label">${place===1?'CAMPEÃO':place===2?'VICE-CAMPEÃO':'3º LUGAR'}</div>
+      <b>${esc(name||'—')}</b><small>${Number(points)||0} pontos</small>
+    </div>`;
+  gallery.innerHTML = ordered.map((item,index)=>`
+    <article class="champion-season-card">
+      <div class="champion-season-top"><span class="champion-season-index">LEGADO #${String(ordered.length-index).padStart(2,'0')}</span><span class="tag gold">${esc(item.season_name || 'TEMPORADA ENCERRADA')}</span></div>
+      <div class="champion-season-main"><div class="champion-trophy">🏆</div><div><div class="champion-eyebrow">CAMPEÃO DA TEMPORADA</div><h3>${esc(item.champion_name||'—')}</h3><p>Uma conquista eternizada na história da liga.</p></div></div>
+      <div class="champion-podium">${medal(2,item.runner_up_name,item.runner_up_logo_url,item.runner_up_points)}${medal(1,item.champion_name,item.champion_logo_url,item.champion_points)}${medal(3,item.third_place_name,item.third_place_logo_url,item.third_place_points)}</div>
+    </article>`).join('');
 }
 
 function statsRows(){
@@ -6271,12 +6333,15 @@ function render(){
   $('ledgerRows').innerHTML = lastLedgerRows.map(x => `<tr><td>${esc(clubs.find(c => c.id === x.club_id)?.name || '—')}</td><td><span class="tag ${x.entry_type === 'income' ? 'green' : 'red'}">${x.entry_type === 'income' ? 'Receita' : 'Despesa'}</span></td><td>${esc(String(x.description || '').replace(/\s*\[(SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|AUDIT_FIX):[^\]]+\]/g, ''))}</td><td><b>${money(x.amount)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="empty">Sem lançamentos.</td></tr>';
 
   $('seasonList').innerHTML = seasons.map(s => `<div class="fixture"><div><b>${esc(s.name)}</b></div><span class="tag ${s.status === 'active' ? 'green' : ''}">${s.status === 'active' ? 'ATIVA' : 'ENCERRADA'}</span></div>`).join('');
+  renderChampionsGallery();
   $('cfgGoal').value = league.goal_bonus ?? 50000;
   $('cfgAssist').value = league.assist_bonus ?? 25000;
   $('cfgYellow').value = league.yellow_card_fine ?? 15000;
   $('cfgRed').value = league.red_card_fine ?? 40000;
   $('cfgStadium').value = league.home_stadium_income ?? 100000;
   $('cfgChamp').value = league.champion_prize ?? 2000000;
+  $('cfgRunnerUp').value = league.runner_up_prize ?? 1000000;
+  $('cfgThirdPlace').value = league.third_place_prize ?? 500000;
   $('cfgScorer').value = league.top_scorer_prize ?? 500000;
   $('cfgAssistPrize').value = league.top_assist_prize ?? 300000;
   $('adminInvite').value = league.invite_code;
@@ -6371,7 +6436,6 @@ async function saveClubTactic(){
 function openClubSquadModal(clubId){
   const c = clubs.find(x => x.id === clubId);
   if(!c) return;
-  loadClubTactic(clubId);
   const ps = players
     .filter(p => p.club_id === c.id)
     .slice()
@@ -6396,8 +6460,6 @@ function openClubSquadModal(clubId){
   const hero = $('sqClubProfileHero');
   hero.style.setProperty('--club-cover', c.logo_url ? `url("${String(c.logo_url).replace(/["\\\\]/g,'')}")` : 'none');
   hero.innerHTML = `<div class="club-profile-top">${c.logo_url ? `<img class="club-profile-photo" src="${esc(c.logo_url)}" alt="Foto de ${esc(c.name)}" onerror="this.style.display='none'">` : `<div class="club-profile-photo" style="display:grid;place-items:center;font:700 28px Teko;color:#a9d2ff">${esc(initials)}</div>`}<div style="min-width:0"><div class="club-profile-kicker">MASTER LIGA 2.0 • CLUB PROFILE</div><div class="club-profile-name">${esc(c.name)}</div><div class="sub">${esc(c.owner_name||'Clube participante')} • ${ps.length} atletas no elenco</div></div></div>`;
-  renderClubTactic();
-
   const actions = [];
   if(canManageClub(c.id)){
     actions.push(`<button type="button" class="btn secondary sm" onclick="closeModal('clubSquadModal');openClubModal('${c.id}')">${isAdmin() ? '✏️ Editar' : '📷 Foto'}</button>`);
@@ -6434,10 +6496,8 @@ function openClubSquadModal(clubId){
       return `<div>
         <div class="pos-group-title"><span>${grpTitle}</span><span>${list.length}</span></div>
         ${list.map(p => {
-          const photoBtn = canEditThisClub
-            ? (adminUser
-              ? `<button type="button" class="btn secondary sm" onclick="closeModal('clubSquadModal');openPlayerModal('${p.id}')" title="Editar atleta ou foto">✏️</button>`
-              : `<button type="button" class="btn secondary sm" onclick="closeModal('clubSquadModal');openPlayerModal('${p.id}')" title="Alterar foto do atleta">📷 Alterar Foto</button>`)
+          const photoBtn = (!adminUser && canEditThisClub)
+            ? `<button type="button" class="btn secondary sm" onclick="closeModal('clubSquadModal');openPlayerModal('${p.id}')" title="Alterar foto do atleta">📷 Alterar Foto</button>`
             : '';
           return `<div class="fixture"><div class="pmeta">${playerAvatar(p)}<div><b>${esc(p.name)}</b><span class="sub">${esc(p.position)} • Salário: <b class="cyan">${money(calcSalary(p.market_value))}</b> • Multa: ${money(p.release_clause || p.market_value * 4)}</span></div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0">${photoBtn}<span class="ovr ${p.overall >= 85 ? 'gold' : ''}">${p.overall}</span></div></div>`;
         }).join('')}
@@ -6460,6 +6520,7 @@ function go(page){
     dashboard: ['Início & Ao Vivo', 'Acompanhe a liga em tempo real.'],
     news: ['Plantão ao Vivo', 'Todas as movimentações e placares.'],
     standings: ['Classificação & Stats', 'Tabela, artilharia e assistências.'],
+    champions: ['Hall dos Campeões', 'O pódio e a história das temporadas.'],
     market: ['Mercado da Bola', 'Multas rescisórias, blindagem e trocas.'],
     clubs: ['Clubes & Elencos', 'Caixas disponíveis e planteis.'],
     matches: ['Jogos & Resultados', 'Tabela sorteada e placares.'],
@@ -9292,6 +9353,8 @@ async function saveLeagueSettings(){
     red_card_fine: Math.max(0, Number($('cfgRed').value) || 0),
     home_stadium_income: Math.max(0, Number($('cfgStadium').value) || 0),
     champion_prize: Math.max(0, Number($('cfgChamp').value) || 0),
+    runner_up_prize: Math.max(0, Number($('cfgRunnerUp').value) || 0),
+    third_place_prize: Math.max(0, Number($('cfgThirdPlace').value) || 0),
     top_scorer_prize: Math.max(0, Number($('cfgScorer').value) || 0),
     top_assist_prize: Math.max(0, Number($('cfgAssistPrize').value) || 0)
   };
