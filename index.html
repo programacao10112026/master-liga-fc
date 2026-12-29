@@ -7234,11 +7234,18 @@ function renderClubSponsorsHtml(clubId, compact = false){
       <div class="mission-list">
         ${goals.map((g, idx) => {
           const ev = evaluateSponsorMission(g, clubId, rowsCache);
+          // Regra de segurança na renderização: Defesa de Aço não pode continuar
+          // como progresso se os 10 jogos já foram concluídos e o limite foi excedido.
+          const defenseNote = g.id === 'defesa_aco' ? String(ev.extraNote || '').match(/([\d.,]+)\/5 gols sofridos/) : null;
+          const defenseConceded = defenseNote ? Number(defenseNote[1].replace(/\./g, '').replace(',', '.')) : 0;
+          const defenseFailed = g.id === 'defesa_aco' && Number(ev.current) >= 10 && defenseConceded > 5;
+          const missionFailed = !!ev.failed || defenseFailed;
+          const missionAchieved = !!ev.achieved && !missionFailed;
           const pct = Math.min(100, Math.round((ev.current / Math.max(1, ev.target)) * 100));
-          const stateCls = ev.achieved ? 'achieved' : (ev.failed ? 'failed' : '');
-          const badgeHtml = ev.achieved
-            ? `<span class="status-achieved">✅ Meta Alcançada</span>`
-            : (ev.failed ? `<span class="status-failed">❌ Meta Fracassada</span>` : `<span class="status-progress">${ev.current}/${ev.target}</span>`);
+          const stateCls = missionFailed ? 'failed' : (missionAchieved ? 'achieved' : '');
+          const badgeHtml = missionFailed
+            ? `<span class="status-failed">❌ Meta Fracassada</span>`
+            : (missionAchieved ? `<span class="status-achieved">✅ Meta Alcançada</span>` : `<span class="status-progress">${ev.current}/${ev.target}</span>`);
           return `<div class="mission-box ${stateCls}">
             <div class="mission-top">
               <span class="mission-name">${idx + 1}. ${esc(g.name)}</span>
