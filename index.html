@@ -7034,16 +7034,24 @@ function evaluateSponsorMission(mission, clubId, rowsCache){
       break;
     }
     case 'comeco_avassalador': {
-      const first3 = gameRecords.slice(0, 3);
-      const nonWin = first3.some(g => g.res !== 'W');
-      if(nonWin || totalPlanned < 3){
+      // As 3 primeiras partidas são posições fixas do calendário:
+      // jogos disputados fora de ordem não podem alterar essa sequência.
+      const first3Fixtures = clubMatches.slice(0, 3);
+      const first3Played = first3Fixtures.filter(m => m.status === 'played' && m.home_goals !== null);
+      const first3Wins = first3Played.filter(m => {
+        const home = m.home_club_id === clubId;
+        return Number(home ? m.home_goals : m.away_goals) > Number(home ? m.away_goals : m.home_goals);
+      }).length;
+      const first3HasFailure = first3Played.some(m => {
+        const home = m.home_club_id === clubId;
+        return Number(home ? m.home_goals : m.away_goals) <= Number(home ? m.away_goals : m.home_goals);
+      });
+      current = first3Wins;
+      if(first3HasFailure || first3Fixtures.length < 3){
         failed = true;
-        current = first3.filter(g => g.res === 'W').length;
-      } else if(first3.length === 3){
+      } else if(first3Played.length === 3){
         achieved = true;
         current = 3;
-      } else {
-        current = first3.length;
       }
       break;
     }
@@ -7137,20 +7145,23 @@ function evaluateSponsorMission(mission, clubId, rowsCache){
       break;
     }
     case 'reta_final': {
-      if(totalPlanned < 3){
+      // As últimas 3 partidas também são posições fixas do calendário.
+      const last3Fixtures = clubMatches.slice(-3);
+      const last3Played = last3Fixtures.filter(m => m.status === 'played' && m.home_goals !== null);
+      const last3Wins = last3Played.filter(m => {
+        const home = m.home_club_id === clubId;
+        return Number(home ? m.home_goals : m.away_goals) > Number(home ? m.away_goals : m.home_goals);
+      }).length;
+      const last3HasFailure = last3Played.some(m => {
+        const home = m.home_club_id === clubId;
+        return Number(home ? m.home_goals : m.away_goals) <= Number(home ? m.away_goals : m.home_goals);
+      });
+      current = last3Wins;
+      if(last3Fixtures.length < 3 || last3HasFailure){
         failed = true;
-      } else {
-        const startIdx = totalPlanned - 3;
-        const tailGames = gameRecords.slice(startIdx);
-        if(tailGames.some(g => g.res !== 'W')){
-          failed = true;
-          current = tailGames.filter(g => g.res === 'W').length;
-        } else if(tailGames.length === 3){
-          achieved = true;
-          current = 3;
-        } else {
-          current = tailGames.length;
-        }
+      } else if(last3Played.length === 3){
+        achieved = true;
+        current = 3;
       }
       break;
     }
@@ -7177,6 +7188,10 @@ function evaluateSponsorMission(mission, clubId, rowsCache){
       break;
     }
   }
+
+  // Depois do encerramento não existem partidas futuras: toda meta não
+  // alcançada passa definitivamente para o estado de fracasso.
+  if(!achieved && season?.status === 'archived') failed = true;
 
   return {
     current,
