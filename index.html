@@ -1336,7 +1336,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     </div>
 
     <div id="tab-table" class="card">
-     <div class="cardhead"><h2>Classificação da Temporada</h2><span class="tag gold" id="champPrizeBadge">Prêmio Campeão: R$ 200.000.000</span></div>
+     <div class="cardhead"><h2>Classificação da Temporada</h2><span class="tag gold" id="champPrizeBadge">Prêmio 1º: R$ 200.000.000</span><span class="tag cyan" id="runnerUpPrizeBadge">Prêmio 2º: R$ 1.000.000</span><span class="tag green" id="thirdPlacePrizeBadge">Prêmio 3º: R$ 500.000</span></div>
      <div class="tablewrap"><table><thead><tr><th>#</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead><tbody id="fullTable"></tbody></table></div>
     </div>
 
@@ -5250,26 +5250,17 @@ async function openClaimClubModal(){
   if(!available.length){
     return toast('Todos os clubes já estão vinculados a outros usuários. Peça ao ADM para ajustar em Clubes.');
   }
-  const listNames = available.map((c, idx) => `${idx + 1} - ${c.name}`).join('\n');
-  const choice = prompt(`Seu login ainda não está vinculado a um time.\nDigite o número do seu clube para liberar a edição de fotos dos jogadores:\n\n${listNames}`);
+  const listNames = available.map((c, idx) => String(idx + 1) + ' - ' + c.name).join('\n');
+  const choice = prompt('Seu login ainda não está vinculado a um time.\nDigite o número do seu clube para liberar a edição de fotos dos jogadores:\n\n' + listNames);
   if(!choice) return;
   const picked = available[Number(choice.trim()) - 1];
   if(!picked) return toast('Número inválido. Tente novamente.');
 
-  const { data: upd, error } = await sb
-    .from('clubs')
-    .update({ owner_user_id: user.id, owner_name: picked.owner_name || user.email.split('@')[0] })
-    .eq('id', picked.id)
-    .select('id');
-
-  if(error || !upd?.length){
-    picked.owner_user_id = user.id;
-    toast(`Clube ${picked.name} vinculado nesta sessão! Peça ao ADM para confirmar o vínculo permanente.`);
-    render();
-    openClubSquadModal(picked.id);
-    return;
+  const { data: claimedId, error } = await sb.rpc('claim_unowned_club', { p_club_id: picked.id });
+  if(error || !claimedId){
+    return toast('Não foi possível vincular o clube: ' + (error?.message || 'confirme com o ADM se ele já pertence a outro usuário.'));
   }
-  toast(`✅ ${picked.name} vinculado à sua conta!`);
+  toast('✅ ' + picked.name + ' vinculado permanentemente à sua conta!');
   await loadAll();
   openClubSquadModal(picked.id);
 }
@@ -6006,7 +5997,9 @@ function render(){
 
   if($('miniTable')) $('miniTable').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="club">${crest(r)}${esc(r.name)}</span></td><td class="accent"><b>${r.pts}</b></td><td>${r.j}</td><td>${r.sg > 0 ? '+' : ''}${r.sg}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Cadastre clubes.</td></tr>';
   $('fullTable').innerHTML = rows.map((r, i) => `<tr><td><b>${i + 1}</b></td><td><span class="club">${crest(r)}${esc(r.name)}</span></td><td class="accent"><b>${r.pts}</b></td><td>${r.j}</td><td>${r.v}</td><td>${r.e}</td><td>${r.d}</td><td>${r.gp}</td><td>${r.gc}</td><td>${r.sg > 0 ? '+' : ''}${r.sg}</td></tr>`).join('') || '<tr><td colspan="10" class="empty">Sem clubes.</td></tr>';
-  $('champPrizeBadge').textContent = `Prêmio Campeão: ${money(league.champion_prize)}`;
+  $('champPrizeBadge').textContent = `Prêmio 1º: ${money(league.champion_prize)}`;
+  $('runnerUpPrizeBadge').textContent = `Prêmio 2º: ${money(league.runner_up_prize)}`;
+  $('thirdPlacePrizeBadge').textContent = `Prêmio 3º: ${money(league.third_place_prize)}`;
   $('scorerPrizeBadge').textContent = `Prêmio: ${money(league.top_scorer_prize)}`;
   $('assistPrizeBadge').textContent = `Prêmio: ${money(league.top_assist_prize)}`;
 
@@ -7876,8 +7869,11 @@ function isTargetFiveClub(clubName){
 function canEditPlayerPhoto(player){
   if(!player) return isAdmin();
   if(isAdmin()) return true;
-  if(!player.club_id) return false;
-  return canManageClub(player.club_id);
+  if(!player.club_id || !user?.id) return false;
+  const ownerClub = clubs.find(c => c.id === player.club_id);
+  // Para fotos, a autorização precisa estar vinculada ao UUID da conta.
+  // Nomes de manager não são suficientes para liberar escrita no banco.
+  return Boolean(ownerClub?.owner_user_id && ownerClub.owner_user_id === user.id);
 }
 
 async function syncTransfermarktPhotos5Clubs(){
@@ -7958,7 +7954,8 @@ function openPlayerModal(playerId){
   const admin = isAdmin();
   if(!p && !admin) return toast('Apenas o ADM pode cadastrar novos jogadores.');
   if(p && !canEditPlayerPhoto(p)){
-    if(!myClubIds().length) return openClaimClubModal();
+    const ownerClub = clubs.find(c => c.id === p.club_id);
+    if(!ownerClub?.owner_user_id) return openClaimClubModal();
     return toast('Você só pode alterar a foto dos jogadores do seu próprio clube.');
   }
 
@@ -8039,35 +8036,19 @@ async function savePlayer(){
       .update({ photo_url: photo || null })
       .eq('id', id)
       .eq('club_id', existing.club_id)
+      .eq('league_id', league.id)
       .select('id,photo_url');
 
-    const directOk = !error && Array.isArray(updRows) && updRows.length > 0;
-    let fallbackOk = directOk;
-
-    if(!directOk){
-      let newsRes = await sb.from('league_news').insert({
-        league_id: league.id,
-        category: 'SISTEMA',
-        title: `Foto Atleta — ${existing.name}`,
-        body: `[PLAYER_PHOTO:${id}:${photo || 'CLEAR'}]`
-      });
-      if(newsRes.error){
-        newsRes = await sb.from('league_news').insert({
-          league_id: league.id,
-          category: 'ELENCOS',
-          title: `📸 Foto atualizada: ${existing.name}`,
-          body: `[PLAYER_PHOTO:${id}:${photo || 'CLEAR'}]`
-        });
-      }
-      fallbackOk = !newsRes.error;
+    if(error) return toast('Falha ao salvar a foto no banco: ' + error.message);
+    if(!Array.isArray(updRows) || updRows.length === 0){
+      return toast('O banco não autorizou a alteração. Confirme se este clube está vinculado à sua conta.');
     }
 
     setLocalPlayerPhotoFallback(id, photo || null);
-    existing.photo_url = photo || null;
+    existing.photo_url = updRows[0].photo_url;
     closeModal('playerModal');
-    toast(fallbackOk ? '✅ Foto do atleta salva com sucesso!' : '✅ Foto aplicada! Peça ao ADM para liberar a política RLS de fotos se não aparecer para outros.');
-    render();
-    if(fallbackOk) await loadAll();
+    toast('✅ Foto do atleta salva no banco de dados!');
+    await loadAll();
     return;
   }
 
