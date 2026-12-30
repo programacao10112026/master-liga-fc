@@ -6784,12 +6784,26 @@ function openClubSquadModal(clubId){
 
 function go(page){
   if(page === 'admin' && !isAdmin()){ toast('Acesso restrito ao administrador.'); page = 'dashboard'; }
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === page));
+
+  // Navegação resiliente: controla a visibilidade diretamente e pelas classes.
+  // Evita que estilos inline antigos ou regras CSS deixem as telas invisíveis.
+  document.querySelectorAll('.section').forEach(section => {
+    const active = section.id === page;
+    section.classList.toggle('active', active);
+    section.style.setProperty('display', active ? 'block' : 'none', 'important');
+    section.style.setProperty('visibility', active ? 'visible' : 'hidden', 'important');
+    section.style.setProperty('opacity', active ? '1' : '0', 'important');
+    section.style.setProperty('pointer-events', active ? 'auto' : 'none', 'important');
+    if(active) section.removeAttribute('aria-hidden');
+    else section.setAttribute('aria-hidden', 'true');
+  });
+
   document.querySelectorAll('[data-page]').forEach(b => {
     const active = b.dataset.page === page;
     b.classList.toggle('active', active);
     if(active && b.closest('.mobilebar')) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
+
   const titles = {
     dashboard: ['Início & Ao Vivo', 'Acompanhe a liga em tempo real.'],
     news: ['Plantão ao Vivo', 'Todas as movimentações e placares.'],
@@ -6805,22 +6819,17 @@ function go(page){
     admin: ['Painel ADM', 'Configure valores, prêmios e regras.']
   };
   if(page === 'cups') {
-    const cupsSection = $('cups');
-    if(cupsSection) {
-      cupsSection.style.setProperty('display','block','important');
-      cupsSection.style.setProperty('visibility','visible','important');
-      cupsSection.style.setProperty('opacity','1','important');
-      cupsSection.style.minHeight = '520px';
-      const cupsHero = $('cupsHero');
-      if(cupsHero) {
-        cupsHero.style.setProperty('display','flex','important');
-        cupsHero.style.setProperty('visibility','visible','important');
-        cupsHero.style.setProperty('opacity','1','important');
-        cupsHero.style.minHeight = window.innerWidth <= 680 ? '490px' : '510px';
-      }
+    const cupsHero = $('cupsHero');
+    if(cupsHero) {
+      cupsHero.style.setProperty('display','flex','important');
+      cupsHero.style.setProperty('visibility','visible','important');
+      cupsHero.style.setProperty('opacity','1','important');
     }
   }
-  if(titles[page]){ $('pageTitle').textContent = titles[page][0]; $('pageSub').textContent = titles[page][1]; }
+  if(titles[page]) {
+    $('pageTitle').textContent = titles[page][0];
+    $('pageSub').textContent = titles[page][1];
+  }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
