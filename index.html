@@ -5154,6 +5154,7 @@ async function loadAll(){
   ledger = q[8].data || [];
   members = q[9].data || [];
   news = [...(q[10].data || []), ...(q[12].data || [])].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+  trackNewNewsForImages();
   sponsors = q[11].data || [];
   dismissals = q[13].data || [];
   champions = q[14].data || [];
@@ -5167,38 +5168,79 @@ async function loadAll(){
 }
 
 const newsImageRequests = new Set();
+const newsImageKnownIds = new Set();
+const newsImageQueue = [];
+let newsImageQueueInitialized = false;
+let newsImageQueueRunning = false;
 let newsImageQuotaBlocked = false;
+
+// Na primeira abertura, só considera notícias criadas nos últimos 5 minutos.
+// Depois disso, somente notícias novas recebidas pelo Realtime entram na fila.
+// Assim, não há geração retroativa em lote para notícias antigas.
+function trackNewNewsForImages(){
+  const now = Date.now();
+  const initialFreshCutoff = now - 5 * 60 * 1000;
+  const discovered = [];
+  for(const item of news){
+    if(!item?.id) continue;
+    const isNew = !newsImageKnownIds.has(item.id);
+    if(!newsImageQueueInitialized){
+      newsImageKnownIds.add(item.id);
+      if(new Date(item.created_at || 0).getTime() >= initialFreshCutoff) discovered.push(item);
+    }else if(isNew){
+      newsImageKnownIds.add(item.id);
+      discovered.push(item);
+    }
+  }
+  newsImageQueueInitialized = true;
+  discovered
+    .filter(item =>
+      String(item.category || '').toUpperCase() !== 'SISTEMA' &&
+      !item.image_url &&
+      !item.image_path &&
+      Date.now() - new Date(item.created_at || 0).getTime() <= 5 * 60 * 1000
+    )
+    .sort((a,b) => new Date(a.created_at || 0) - new Date(b.created_at || 0))
+    .forEach(item => {
+      if(!newsImageRequests.has(item.id) && !newsImageQueue.some(q => q.id === item.id)){
+        newsImageQueue.push(item);
+      }
+    });
+}
+
 async function requestNewsImageIfNeeded(){
-  if(!sb || !user || !league || newsImageQuotaBlocked) return;
-  const cutoff = Date.now() - 48 * 60 * 60 * 1000;
-  const candidate = news.find(item =>
-    String(item.category || '').toUpperCase() !== 'SISTEMA' &&
-    !item.image_url &&
-    !item.image_path &&
-    new Date(item.created_at || 0).getTime() >= cutoff &&
-    !newsImageRequests.has(item.id)
-  );
+  if(!sb || !user || !league || newsImageQuotaBlocked || newsImageQueueRunning) return;
+  const candidate = newsImageQueue.shift();
   if(!candidate) return;
+  if(candidate.image_url || candidate.image_path || newsImageRequests.has(candidate.id)){
+    setTimeout(requestNewsImageIfNeeded, 250);
+    return;
+  }
+  newsImageQueueRunning = true;
   newsImageRequests.add(candidate.id);
   try{
     const {data,error} = await sb.functions.invoke('generate-league-news-image', {
       body:{news_id:candidate.id}
     });
     if(error){
-      const message = String(error.message || '');
+      const message = String(error.message || 'Falha na geração');
+      console.warn('Imagem da notícia não gerada:', message, error);
       if(message.includes('429') || message.toLowerCase().includes('quota')) newsImageQuotaBlocked = true;
-      console.warn('Imagem da notícia não gerada:', message);
+      // Em caso de falha, interrompe a fila para evitar chamadas repetidas.
       return;
     }
     if(data?.image_url){
       candidate.image_url = data.image_url;
       render();
-      setTimeout(requestNewsImageIfNeeded, 1200);
-    }else if(data?.reason?.toLowerCase().includes('quota')){
-      newsImageQuotaBlocked = true;
     }
+    if(data?.reason?.toLowerCase().includes('quota')) newsImageQuotaBlocked = true;
   }catch(error){
     console.warn('Falha ao solicitar imagem da notícia:', error);
+  }finally{
+    newsImageQueueRunning = false;
+    if(!newsImageQuotaBlocked && newsImageQueue.length){
+      setTimeout(requestNewsImageIfNeeded, 1500);
+    }
   }
 }
 
