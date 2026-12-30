@@ -382,6 +382,28 @@ tr:last-child td{border:0}
 .live-upload-actions{display:flex;justify-content:flex-end;margin-top:7px}
 .live-upload-card .btn{min-height:32px!important;padding:6px 11px!important;font-size:10px!important;border-radius:8px!important}
 .news-ai-image{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:11px;margin:9px 0 10px;border:1px solid rgba(255,255,255,.1);background:#0b1728}
+.home-plantao{margin:13px 0 18px;padding:14px 15px!important;border-color:rgba(83,153,239,.24)!important;background:linear-gradient(145deg,rgba(10,27,51,.94),rgba(7,16,32,.96))!important;box-shadow:0 10px 26px rgba(0,0,0,.22)!important}
+.home-plantao-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.home-plantao-head h2{font-size:16px;margin:4px 0 2px;font-weight:800}
+.home-plantao-head p{margin:0;color:#8fa6c5;font-size:10px}
+.home-plantao-kicker{display:flex;align-items:center;gap:6px;font-size:8px;font-weight:900;letter-spacing:1.5px;color:#a8cfff}
+.home-plantao-kicker i{width:6px;height:6px;border-radius:50%;background:#fb526b;box-shadow:0 0 9px #fb526b;animation:pulse 1.5s infinite}
+.home-plantao-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.home-plantao-photo{padding:7px 10px;border-radius:9px;background:rgba(74,144,239,.12);border:1px solid rgba(107,170,255,.24);color:#c8e1ff;font-size:10px;font-weight:800}
+.home-plantao-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.home-plantao-item{min-width:0;overflow:hidden;border-radius:11px;background:rgba(3,10,22,.72);border:1px solid rgba(136,181,235,.12);cursor:pointer}
+.home-plantao-image{width:100%;height:112px;display:block;object-fit:cover;background:linear-gradient(135deg,#102b50,#0a1428)}
+.home-plantao-placeholder{height:112px;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,rgba(69,145,244,.25),transparent 45%),linear-gradient(135deg,#102b50,#0a1428);font-size:30px;color:#9ccaff}
+.home-plantao-copy{padding:9px 10px 10px}
+.home-plantao-copy .tag{font-size:8px;padding:3px 6px}
+.home-plantao-copy h3{font-size:10px;line-height:1.4;margin:6px 0 0;color:#edf5ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.live-upload-compact{margin-top:10px;padding:10px;border-radius:10px;background:rgba(3,10,22,.72);border:1px solid rgba(107,170,255,.18);display:grid;gap:8px}
+.live-upload-compact.hidden{display:none!important}
+.live-upload-compact>input[type=text]{width:100%;min-height:34px;padding:8px 10px;border-radius:8px;background:rgba(5,14,27,.9);border:1px solid rgba(255,255,255,.1);color:#eaf3ff;font-size:11px}
+.live-upload-compact-actions{display:flex;justify-content:flex-end;gap:7px}
+.live-upload-compact .btn{font-size:10px;padding:7px 10px}
+@media(max-width:600px){.home-plantao{padding:11px!important}.home-plantao-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.home-plantao-image,.home-plantao-placeholder{height:82px}.home-plantao-copy{padding:7px}.home-plantao-copy h3{font-size:9px}.home-plantao-head{gap:7px}.home-plantao-head p{font-size:9px}.home-plantao-photo{padding:7px 8px}.home-plantao-actions .btn{padding:7px 8px;font-size:9px}}
+@media(max-width:380px){.home-plantao-head{align-items:flex-start}.home-plantao-actions{gap:4px}.home-plantao-actions .btn{font-size:8px}.home-plantao-photo{font-size:9px}}
 .empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
 
 .toast{
@@ -1328,6 +1350,20 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     </div>
 
     <div class="ml-section-heading"><div><span class="ml-overline">NÚMEROS DA COMPETIÇÃO</span><h2>Temporada em números</h2></div><span class="ml-heading-mark">01 <i></i> OVERVIEW</span></div>
+    <section class="home-plantao card" aria-label="Plantão da liga">
+     <div class="home-plantao-head">
+      <div><span class="home-plantao-kicker"><i></i> PLANTÃO AO VIVO</span><h2>Últimas notícias</h2><p>Os 3 acontecimentos mais recentes da liga.</p></div>
+      <div class="home-plantao-actions"><button class="home-plantao-photo" type="button" onclick="openLiveImagePicker()" title="Compartilhar foto">📷 Foto</button><button class="btn secondary sm" type="button" onclick="go('news')">Ver todas ↗</button></div>
+     </div>
+     <div id="homePlantaoNews" class="home-plantao-grid"><div class="empty">As notícias aparecerão aqui conforme a liga se movimentar.</div></div>
+     <div id="liveUploadComposer" class="live-upload-compact hidden">
+      <input id="liveImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewLiveImage(this)" hidden>
+      <input id="liveImageCaption" type="text" maxlength="180" placeholder="Legenda (opcional)">
+      <img id="liveImagePreview" class="live-upload-preview" alt="Prévia da imagem selecionada">
+      <div class="live-upload-compact-actions"><button class="btn secondary sm" type="button" onclick="cancelLiveImageUpload()">Cancelar</button><button class="btn sm" id="sendLiveImageBtn" type="button" onclick="sendLiveImage()">Publicar foto</button></div>
+     </div>
+    </section>
+    <div id="dashNews" class="hidden"></div>
     <div class="grid stats ml-stats">
      <div class="card stat ml-stat"><div class="ml-stat-icon">♜</div><label>CLUBES</label><strong id="kClubs">10</strong><small>Na disputa</small><span class="ml-stat-foot">CLUB DIRECTORY</span></div>
      <div class="card stat ml-stat"><div class="ml-stat-icon">✦</div><label>ATLETAS</label><strong id="kPlayers">221</strong><small>Elencos registrados</small><span class="ml-stat-foot">PLAYER DATABASE</span></div>
@@ -1336,7 +1372,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     </div>
 
     <div class="ml-section-heading ml-heading-spaced"><div><span class="ml-overline">CENTRAL DA LIGA</span><h2>O jogo não para</h2></div><span class="ml-heading-mark">02 <i></i> MATCHDAY</span></div>
-    <div class="dashboard-feature-grid ml-feature-grid">
+    <div class="dashboard-feature-grid ml-feature-grid" style="grid-template-columns:1fr">
      <div class="card dashboard-feature-main ml-season-card">
       <div class="ml-card-topline"><span class="ml-overline">SEASON REPORT</span><span class="ml-season-status"><i></i> TEMPORADA ATIVA</span></div>
       <div class="ml-season-title"><h2>O próximo capítulo<br><em>começa agora.</em></h2><p>Os números contam a história. Dentro de campo, você escreve o final.</p></div>
@@ -1345,10 +1381,6 @@ td{border-bottom-color:rgba(145,180,222,.08)}
     <div class="dashboard-metric"><small>Gols na temporada</small><b class="gold">281</b></div>
     <div class="dashboard-metric"><small>Jogos por disputar</small><b class="cyan">18</b></div></div>
       <div class="dashboard-shortcuts ml-season-actions"><button class="btn" onclick="go('matches')">⚽ Central de jogos <span>↗</span></button><button class="btn secondary" onclick="go('standings')">🏆 Classificação</button><button class="btn secondary" onclick="go('clubs')">🛡️ Clubes</button></div>
-     </div>
-     <div class="card ml-news-card">
-      <div class="cardhead ml-news-head"><div><span class="ml-overline">ÚLTIMAS ATUALIZAÇÕES</span><h2>Radar da Liga</h2></div><button class="btn secondary sm" onclick="go('news')">Ver todas ↗</button></div>
-      <div id="dashNews"></div>
      </div>
     </div>
 
@@ -1368,16 +1400,6 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <!-- NOTÍCIAS AO VIVO COMPLETA -->
    <section class="section" id="news">
     <div class="cardhead"><div><h2>Plantão ao Vivo da Liga</h2><div class="sub">Gols, resultados, liderança, blindagens e transferências em tempo real.</div></div><button class="btn secondary sm" onclick="go('dashboard')">← Voltar</button></div>
-    <div class="live-upload-card">
-     <h3>📸 Compartilhe uma imagem no Plantão</h3>
-     <div class="sub">Todos os jogadores da liga podem enviar fotos de lances, comemorações e acontecimentos. As imagens ficam visíveis para os participantes.</div>
-     <div class="live-upload-fields">
-      <input id="liveImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewLiveImage(this)">
-      <input id="liveImageCaption" type="text" maxlength="180" placeholder="Legenda da imagem (opcional)">
-     </div>
-     <img id="liveImagePreview" class="live-upload-preview" alt="Prévia da imagem selecionada">
-     <div class="live-upload-actions"><button class="btn" id="sendLiveImageBtn" type="button" onclick="sendLiveImage()">Enviar imagem</button></div>
-    </div>
     <div id="allNewsList"></div>
    </section>
 
@@ -5263,8 +5285,25 @@ async function requestNewsImageIfNeeded(){
   }
 }
 
+function openLiveImagePicker(){
+  $('liveUploadComposer')?.classList.remove('hidden');
+  $('liveImageFile')?.click();
+}
+
+function cancelLiveImageUpload(){
+  const input = $('liveImageFile');
+  const preview = $('liveImagePreview');
+  if(input) input.value = '';
+  const oldUrl = preview?.dataset.objectUrl;
+  if(oldUrl) URL.revokeObjectURL(oldUrl);
+  if(preview){ delete preview.dataset.objectUrl; preview.removeAttribute('src'); preview.style.display='none'; }
+  if($('liveImageCaption')) $('liveImageCaption').value = '';
+  $('liveUploadComposer')?.classList.add('hidden');
+}
+
 function previewLiveImage(input){
   const file = input?.files?.[0];
+  $('liveUploadComposer')?.classList.remove('hidden');
   const preview = $('liveImagePreview');
   if(!preview) return;
   if(!file){ preview.removeAttribute('src'); preview.style.display='none'; return; }
@@ -5335,6 +5374,7 @@ async function sendLiveImage(){
       preview.style.display='none';
     }
     toast('Imagem publicada no Plantão ao Vivo!');
+    $('liveUploadComposer')?.classList.add('hidden');
     await loadAll();
   }catch(error){
     console.error('Falha ao enviar imagem ao Plantão:',error);
@@ -6141,10 +6181,20 @@ function render(){
   const visibleNews = news.filter(n => String(n.category || '').toUpperCase() !== 'SISTEMA');
   if(visibleNews.length){
     $('tickerTitle').textContent = `${visibleNews[0].title} — ${cleanNewsText(visibleNews[0].body)}`;
-    $('dashNews').innerHTML = visibleNews.slice(0, 4).map(n => `<div class="newsitem"><span class="tag cyan">${esc(String(n.category || 'GERAL').toUpperCase())}</span>${n.image_url && /^https:\/\/[^\s"'<>]+$/i.test(n.image_url) ? `<img class="news-ai-image" src="${esc(n.image_url)}" alt="Imagem ilustrativa da notícia" loading="lazy" onerror="this.remove()">` : ''}<h4>${esc(n.title)}</h4><p>${esc(cleanNewsText(n.body))}</p></div>`).join('');
+     const recentPlantao = visibleNews.slice(0, 3);
+     const plantaoEl = $('homePlantaoNews');
+     if(plantaoEl){
+       plantaoEl.innerHTML = recentPlantao.length ? recentPlantao.map(n => {
+         const image = n.image_url && /^https:\/\/[^\s"'<>]+$/i.test(n.image_url)
+           ? `<img class="home-plantao-image" src="${esc(n.image_url)}" alt="Imagem da notícia: ${esc(n.title)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;home-plantao-placeholder&quot;>⚽</div>'">`
+           : `<div class="home-plantao-placeholder">${String(n.category || '').toUpperCase().includes('FOTO') ? '📸' : '⚽'}</div>`;
+         return `<article class="home-plantao-item" onclick="go('news')" role="button" tabindex="0">${image}<div class="home-plantao-copy"><span class="tag cyan">${esc(String(n.category || 'GERAL').toUpperCase())}</span><h3>${esc(n.title)}</h3></div></article>`;
+       }).join('') : '<div class="empty">As notícias aparecerão aqui conforme os jogos e acontecimentos da liga.</div>';
+     }
+     if($('dashNews')) $('dashNews').innerHTML = '';
     $('allNewsList').innerHTML = visibleNews.map(n => `<div class="newsitem"><div style="display:flex;justify-content:space-between"><span class="tag cyan">${esc(String(n.category || 'GERAL').toUpperCase())}</span></div>${n.image_url && /^https:\/\/[^\s"'<>]+$/i.test(n.image_url) ? `<img class="news-ai-image" src="${esc(n.image_url)}" alt="Imagem ilustrativa da notícia" loading="lazy" onerror="this.remove()">` : ''}<h4>${esc(n.title)}</h4><p>${esc(cleanNewsText(n.body))}</p></div>`).join('');
   } else {
-    $('dashNews').innerHTML = '<div class="empty">Nenhuma notícia registrada ainda.</div>';
+     if($('homePlantaoNews')) $('homePlantaoNews').innerHTML = '<div class="empty">Nenhuma notícia registrada ainda.</div>';
     $('allNewsList').innerHTML = '<div class="empty">As notícias aparecerão automaticamente conforme os jogos e negócios acontecerem.</div>';
   }
 
