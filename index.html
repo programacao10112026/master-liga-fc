@@ -372,6 +372,12 @@ tr:last-child td{border:0}
 
 .newsitem{padding:12px;border-radius:14px;background:rgba(7,12,24,0.75);border:1px solid rgba(255,255,255,0.07);margin-bottom:9px}
 .newsitem h4{margin:5px 0 3px;font-size:13px;color:#fff}.newsitem p{margin:0;font-size:12px;color:#cbd5e1;line-height:1.45}
+.live-upload-card{padding:14px;margin:0 0 14px;border:1px solid rgba(56,189,248,.28);border-radius:15px;background:linear-gradient(145deg,rgba(13,35,63,.92),rgba(7,15,29,.96))}
+.live-upload-card h3{margin:0 0 5px;font-size:14px}.live-upload-card .sub{line-height:1.5;margin-bottom:11px}
+.live-upload-fields{display:grid;gap:9px}.live-upload-fields input[type=file],.live-upload-fields input[type=text]{width:100%;min-width:0;padding:10px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:#091426;color:#eaf3ff;font-size:12px}
+.live-upload-preview{display:none;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:9px;background:#050b18}
+.live-upload-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.live-upload-card .btn{min-height:40px}
 .news-ai-image{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:11px;margin:9px 0 10px;border:1px solid rgba(255,255,255,.1);background:#0b1728}
 .empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
 
@@ -1359,6 +1365,16 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <!-- NOTÍCIAS AO VIVO COMPLETA -->
    <section class="section" id="news">
     <div class="cardhead"><div><h2>Plantão ao Vivo da Liga</h2><div class="sub">Gols, resultados, liderança, blindagens e transferências em tempo real.</div></div><button class="btn secondary sm" onclick="go('dashboard')">← Voltar</button></div>
+    <div class="live-upload-card">
+     <h3>📸 Compartilhe uma imagem no Plantão</h3>
+     <div class="sub">Todos os jogadores da liga podem enviar fotos de lances, comemorações e acontecimentos. As imagens ficam visíveis para os participantes.</div>
+     <div class="live-upload-fields">
+      <input id="liveImageFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewLiveImage(this)">
+      <input id="liveImageCaption" type="text" maxlength="180" placeholder="Legenda da imagem (opcional)">
+     </div>
+     <img id="liveImagePreview" class="live-upload-preview" alt="Prévia da imagem selecionada">
+     <div class="live-upload-actions"><button class="btn" id="sendLiveImageBtn" type="button" onclick="sendLiveImage()">Enviar imagem</button></div>
+    </div>
     <div id="allNewsList"></div>
    </section>
 
@@ -5241,6 +5257,91 @@ async function requestNewsImageIfNeeded(){
     if(!newsImageQuotaBlocked && newsImageQueue.length){
       setTimeout(requestNewsImageIfNeeded, 1500);
     }
+  }
+}
+
+function previewLiveImage(input){
+  const file = input?.files?.[0];
+  const preview = $('liveImagePreview');
+  if(!preview) return;
+  if(!file){ preview.removeAttribute('src'); preview.style.display='none'; return; }
+  const allowed = ['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)){
+    input.value='';
+    preview.removeAttribute('src');preview.style.display='none';
+    return toast('Formato não permitido. Use JPG, PNG ou WEBP.');
+  }
+  if(file.size > 5 * 1024 * 1024){
+    input.value='';
+    preview.removeAttribute('src');preview.style.display='none';
+    return toast('A imagem deve ter no máximo 5 MB.');
+  }
+  const oldUrl = preview.dataset.objectUrl;
+  if(oldUrl) URL.revokeObjectURL(oldUrl);
+  const url = URL.createObjectURL(file);
+  preview.dataset.objectUrl = url;
+  preview.src = url;
+  preview.style.display = 'block';
+}
+
+async function sendLiveImage(){
+  if(!sb || !user || !league) return toast('Entre na sua liga para enviar uma imagem.');
+  const input = $('liveImageFile');
+  const captionInput = $('liveImageCaption');
+  const file = input?.files?.[0];
+  if(!file) return toast('Selecione uma imagem antes de enviar.');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)) return toast('Formato não permitido. Use JPG, PNG ou WEBP.');
+  if(file.size > 5 * 1024 * 1024) return toast('A imagem deve ter no máximo 5 MB.');
+  const btn = $('sendLiveImageBtn');
+  if(btn.disabled) return;
+  btn.disabled = true;
+  const originalLabel = btn.textContent;
+  btn.textContent = 'Enviando...';
+  let uploadedPath = null;
+  try{
+    const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
+    const objectId = (window.crypto?.randomUUID?.() || (Date.now() + '-' + Math.random().toString(16).slice(2)));
+    uploadedPath = league.id + '/' + user.id + '/' + objectId + '.' + extension;
+    const {error: uploadError} = await sb.storage.from('league-live-uploads').upload(uploadedPath, file, {
+      contentType:file.type, cacheControl:'86400', upsert:false
+    });
+    if(uploadError) throw uploadError;
+    const {data: urlData} = sb.storage.from('league-live-uploads').getPublicUrl(uploadedPath);
+    const ownClub = clubs.find(c => c.owner_user_id === user.id);
+    const sender = ownClub?.name || user.user_metadata?.full_name || user.email || 'Jogador da liga';
+    const caption = String(captionInput?.value || '').trim().slice(0,180);
+    const {error: insertError} = await sb.from('league_news').insert({
+      league_id:league.id,
+      season_id:season?.id || null,
+      category:'FOTO DOS JOGADORES',
+      title:'📸 ' + sender + ' compartilhou uma imagem',
+      body:caption || 'Imagem compartilhada no Plantão ao Vivo.',
+      image_url:urlData.publicUrl,
+      image_path:uploadedPath,
+      image_created_at:new Date().toISOString()
+    });
+    if(insertError) throw insertError;
+    input.value='';
+    if(captionInput) captionInput.value='';
+    const preview = $('liveImagePreview');
+    if(preview){
+      const oldUrl = preview.dataset.objectUrl;
+      if(oldUrl) URL.revokeObjectURL(oldUrl);
+      delete preview.dataset.objectUrl;
+      preview.removeAttribute('src');
+      preview.style.display='none';
+    }
+    toast('Imagem publicada no Plantão ao Vivo!');
+    await loadAll();
+  }catch(error){
+    console.error('Falha ao enviar imagem ao Plantão:',error);
+    if(uploadedPath){
+      try{ await sb.storage.from('league-live-uploads').remove([uploadedPath]); }catch(_){}
+    }
+    toast('Não foi possível publicar a imagem: ' + (error?.message || 'erro inesperado'));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = originalLabel;
   }
 }
 
