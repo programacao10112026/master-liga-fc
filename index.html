@@ -260,6 +260,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 
 .section{display:none}.section.active{display:block;animation:fade .22s ease}
+/* FIX COPAS: garante renderização em telas móveis e após troca de abas */
+#cups.section.active{display:block!important;visibility:visible!important;opacity:1!important;min-height:520px!important;height:auto!important;overflow:visible!important;position:relative!important}
+#cups.section.active .cups-hero{display:flex!important;visibility:visible!important;opacity:1!important;min-height:510px!important;width:100%!important;box-sizing:border-box!important;position:relative!important}
+#cups.section.active .cups-content{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:680px){#cups.section.active{padding-bottom:18px!important}#cups.section.active .cups-hero{min-height:490px!important;padding:24px 18px 65px!important;border-radius:18px!important}}
 @keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 
 .tabs{
@@ -6799,6 +6804,22 @@ function go(page){
     seasons: ['Temporadas', 'Premiações e valorização de passe.'],
     admin: ['Painel ADM', 'Configure valores, prêmios e regras.']
   };
+  if(page === 'cups') {
+    const cupsSection = $('cups');
+    if(cupsSection) {
+      cupsSection.style.setProperty('display','block','important');
+      cupsSection.style.setProperty('visibility','visible','important');
+      cupsSection.style.setProperty('opacity','1','important');
+      cupsSection.style.minHeight = '520px';
+      const cupsHero = $('cupsHero');
+      if(cupsHero) {
+        cupsHero.style.setProperty('display','flex','important');
+        cupsHero.style.setProperty('visibility','visible','important');
+        cupsHero.style.setProperty('opacity','1','important');
+        cupsHero.style.minHeight = window.innerWidth <= 680 ? '490px' : '510px';
+      }
+    }
+  }
   if(titles[page]){ $('pageTitle').textContent = titles[page][0]; $('pageSub').textContent = titles[page][1]; }
   window.scrollTo(0, 0);
 }
