@@ -6176,7 +6176,7 @@ function render(){
   const visibleNews = news.filter(n => String(n.category || '').toUpperCase() !== 'SISTEMA');
   if(visibleNews.length){
     $('tickerTitle').textContent = `${visibleNews[0].title} — ${cleanNewsText(visibleNews[0].body)}`;
-     const recentPlantao = visibleNews.slice(0, 5);
+     const recentPlantao = visibleNews.slice(0, 3);
      const plantaoEl = $('homePlantaoNews');
      if(plantaoEl){
        plantaoEl.innerHTML = recentPlantao.length ? recentPlantao.map(n => {
@@ -6187,7 +6187,7 @@ function render(){
        }).join('') : '<div class="empty">As notícias aparecerão aqui conforme os jogos e acontecimentos da liga.</div>';
      }
      if($('dashNews')) $('dashNews').innerHTML = '';
-    $('allNewsList').innerHTML = visibleNews.map(n => `<div class="newsitem"><div style="display:flex;justify-content:space-between"><span class="tag cyan">${esc(String(n.category || 'GERAL').toUpperCase())}</span></div>${n.image_url && /^https:\/\/[^\s"'<>]+$/i.test(n.image_url) ? `<img class="news-ai-image" src="${esc(n.image_url)}" alt="Imagem ilustrativa da notícia" loading="lazy" onerror="this.remove()">` : ''}<h4>${esc(n.title)}</h4><p>${esc(cleanNewsText(n.body))}</p></div>`).join('');
+    $('allNewsList').innerHTML = visibleNews.slice(0, 5).map(n => `<div class="newsitem"><div style="display:flex;justify-content:space-between"><span class="tag cyan">${esc(String(n.category || 'GERAL').toUpperCase())}</span></div>${n.image_url && /^https:\/\/[^\s"'<>]+$/i.test(n.image_url) ? `<img class="news-ai-image" src="${esc(n.image_url)}" alt="Imagem ilustrativa da notícia" loading="lazy" onerror="this.remove()">` : ''}<h4>${esc(n.title)}</h4><p>${esc(cleanNewsText(n.body))}</p></div>`).join('');
   } else {
      if($('homePlantaoNews')) $('homePlantaoNews').innerHTML = '<div class="empty">Nenhuma notícia registrada ainda.</div>';
     $('allNewsList').innerHTML = '<div class="empty">As notícias aparecerão automaticamente conforme os jogos e negócios acontecerem.</div>';
