@@ -5163,6 +5163,43 @@ async function loadAll(){
   $('leagueContent').classList.remove('hidden');
   subscribe();
   processSponsorPayouts();
+  requestNewsImageIfNeeded();
+}
+
+const newsImageRequests = new Set();
+let newsImageQuotaBlocked = false;
+async function requestNewsImageIfNeeded(){
+  if(!sb || !user || !league || newsImageQuotaBlocked) return;
+  const cutoff = Date.now() - 48 * 60 * 60 * 1000;
+  const candidate = news.find(item =>
+    String(item.category || '').toUpperCase() !== 'SISTEMA' &&
+    !item.image_url &&
+    !item.image_path &&
+    new Date(item.created_at || 0).getTime() >= cutoff &&
+    !newsImageRequests.has(item.id)
+  );
+  if(!candidate) return;
+  newsImageRequests.add(candidate.id);
+  try{
+    const {data,error} = await sb.functions.invoke('generate-league-news-image', {
+      body:{news_id:candidate.id}
+    });
+    if(error){
+      const message = String(error.message || '');
+      if(message.includes('429') || message.toLowerCase().includes('quota')) newsImageQuotaBlocked = true;
+      console.warn('Imagem da notícia não gerada:', message);
+      return;
+    }
+    if(data?.image_url){
+      candidate.image_url = data.image_url;
+      render();
+      setTimeout(requestNewsImageIfNeeded, 1200);
+    }else if(data?.reason?.toLowerCase().includes('quota')){
+      newsImageQuotaBlocked = true;
+    }
+  }catch(error){
+    console.warn('Falha ao solicitar imagem da notícia:', error);
+  }
 }
 
 function subscribe(){
