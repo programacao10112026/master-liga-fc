@@ -6180,7 +6180,8 @@ function render(){
   const cleanNewsText = txt => String(txt || '').replace(/\s*\[(?:SPONSOR_SIGN|SPONSOR_UNSIGN|SPONSOR_RATE|ROUND_DATES|MATCH_FLAGS|GOAL_TIMING|SPONSOR_PAYOUT|MATCH_WAGES|MATCH_BILHETERIA|MATCH_BONUS|REVERSAL|PLAYER_PHOTO|CLUB_LOGO|LINEUP|AUDIT_FIX[^\]]*):[^\]]+\]/g, '').trim();
   const visibleNews = news.filter(n => String(n.category || '').toUpperCase() !== 'SISTEMA');
   if(visibleNews.length){
-    $('tickerTitle').textContent = `${visibleNews[0].title} — ${cleanNewsText(visibleNews[0].body)}`;
+    const tickerTitleEl = $('tickerTitle');
+    if(tickerTitleEl) tickerTitleEl.textContent = `${visibleNews[0].title} — ${cleanNewsText(visibleNews[0].body)}`;
      const recentPlantao = visibleNews.slice(0, 3);
      const plantaoEl = $('homePlantaoNews');
      if(plantaoEl){
@@ -6683,7 +6684,8 @@ function renderClubTactic(){
  const bench=activeTacticPlayers.filter(p=>!used.includes(p.id)).slice(0,8);
  $('tacticBench').innerHTML=bench.length?bench.map(p=>`<div class="tactic-bench-item"><span>${esc(p.name)} <span class="sub">${esc(p.position||'')}</span></span><b class="tactic-rating">${p.overall||'—'}</b></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Sem reservas disponíveis.</div>';
  const avg=used.length?Math.round(activeTacticPlayers.filter(p=>used.includes(p.id)).reduce((a,p)=>a+(Number(p.overall)||0),0)/used.length):0;
- $('tacticSummary').textContent=`${used.length}/11 titulares • OVR médio ${avg} • ${activeTacticFormation}`;
+ const tacticSummaryEl=$('tacticSummary');
+ if(tacticSummaryEl) tacticSummaryEl.textContent=`${used.length}/11 titulares • OVR médio ${avg} • ${activeTacticFormation}`;
 }
 function setTacticPlayer(index,playerId){
  if(playerId && activeTacticSelection.some((id,i)=>id===playerId&&i!==index)){toast('Este atleta já está escalado em outra posição.');renderClubTactic();return}
