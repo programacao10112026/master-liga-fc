@@ -5611,8 +5611,8 @@ function renderCup(){
   const prizeKeys=['prize_champion','prize_runner_up','prize_third','prize_fourth','prize_scorer','prize_assist'];
   if(cup){prizeIds.forEach((id,i)=>{if($(id)&&document.activeElement!==$(id))$(id).value=cup[prizeKeys[i]]??0;});}
   const canStart=isAdmin()&&(!cup||cup.status==='completed');
-  $('cupStartBtn')?.classList.toggle('hidden',!canStart);
-  $('cupNewEditionBtn')?.classList.toggle('hidden',!canStart||!cup);
+  $('cupStartBtn')?.classList.toggle('hidden',!!cup||!isAdmin());
+  $('cupNewEditionBtn')?.classList.toggle('hidden',!cup||cup.status!=='completed'||!isAdmin());
   $('cupSavePrizesBtn')?.classList.toggle('hidden',!isAdmin()||!cup||cup.status==='completed');
   $('cupStatusText').textContent=!cup?'AGUARDANDO O SORTEIO OFICIAL':cup.status==='completed'?'EDIÇÃO FINALIZADA':cup.status==='setup'?'PREPARAÇÃO DA COMPETIÇÃO':'COPA EM DISPUTA';
   $('cupStatusSub').textContent=!cup?'O ADM definirá as premiações e realizará o sorteio.':cup.status==='completed'?'Pódio registrado no Hall dos Campeões.':'Confrontos sorteados • resultados e estatísticas atualizados pela administração.';
@@ -5709,11 +5709,12 @@ async function addCupGoal(matchId){
 }
 
 
+function cupTrophyArtwork(){return '<svg viewBox="0 0 120 140" role="img" aria-label="Troféu dourado da Copa Master Liga"><defs><linearGradient id="cupGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff0b4"/><stop offset=".35" stop-color="#d6a94e"/><stop offset=".7" stop-color="#9c6b25"/><stop offset="1" stop-color="#f6d98a"/></linearGradient></defs><path d="M34 17h52v15c0 25-10 40-26 45C44 72 34 57 34 32V17Z" fill="url(#cupGold)" stroke="#f9e3a7" stroke-width="2"/><path d="M34 25H17v9c0 18 10 28 26 29M86 25h17v9c0 18-10 28-26 29" fill="none" stroke="url(#cupGold)" stroke-width="8" stroke-linecap="round"/><path d="M60 77v23M42 101h36l8 12H34l8-12Z" fill="url(#cupGold)" stroke="#f9e3a7" stroke-width="2"/><path d="M28 117h64v9H28z" fill="#9c6b25" stroke="#f9e3a7"/><path d="m60 29 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff3c8" opacity=".9"/></svg>';}
 function renderCupHall(){
   const target=$('cupChampionsGallery');if(!target)return;
   const done=cupCompetitions.filter(x=>x.status==='completed'&&x.champion_club_id);
   $('cupChampionsCount').textContent=done.length+' '+(done.length===1?'título':'títulos');
-  target.innerHTML=done.length?done.map((cup,i)=>{const club=cupClub(cup.champion_club_id);return '<article class="cup-hall-card"><div class="cup-hall-season">COPA MASTER LIGA • EDIÇÃO '+(done.length-i)+'</div><div class="cup-hall-trophy" aria-label="Troféu da Copa">🏆</div><h3>'+esc(club?.name||'Clube campeão')+'</h3><p>CAMPEÃO • '+new Date(cup.completed_at||cup.created_at).toLocaleDateString('pt-BR')+'</p></article>';}).join(''):'<div class="empty cup-hall-empty">A primeira taça ainda está em disputa.</div>';
+  target.innerHTML=done.length?done.map((cup,i)=>{const club=cupClub(cup.champion_club_id);return '<article class="cup-hall-card"><div class="cup-hall-season">COPA MASTER LIGA • EDIÇÃO '+(done.length-i)+'</div><div class="cup-hall-trophy">'+cupTrophyArtwork()+'</div><h3>'+esc(club?.name||'Clube campeão')+'</h3><p>CAMPEÃO • '+new Date(cup.completed_at||cup.created_at).toLocaleDateString('pt-BR')+'</p></article>';}).join(''):'<div class="empty cup-hall-empty">A primeira taça ainda está em disputa.</div>';
 }
 function renderChampionsGallery(){
   const gallery = $('championsGallery');
