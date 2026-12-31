@@ -5651,19 +5651,39 @@ function renderCup(){
 async function createCupAndDraw(){
   if(!isAdmin())return toast('Apenas o ADM pode iniciar a Copa.');
   return runLocked('cup-draw',async()=>{
-    const activeEdition=cupCompetitions.find(c=>c.status!=='completed');
-    if(activeEdition)return toast('Já existe uma edição da Copa em andamento. Finalize-a antes de iniciar outra.');
     const eligible=cupEligibleClubs();
     if(eligible.length!==4)return toast('Não foi possível localizar os quatro clubes oficiais. Confira os nomes cadastrados.');
-    const values=cupPrizeValues();
-    const {data,error}=await sb.from('cup_competitions').insert({league_id:league.id,name:'Copa Master Liga 2.0',status:'setup',...values}).select('*').single();
-    if(error)throw error;
+    let competitionId=null;
+    const activeEdition=cupCompetitions.find(c=>c.status!=='completed');
+    if(activeEdition){
+      const existingMatches=cupMatches.filter(m=>m.competition_id===activeEdition.id);
+      if(activeEdition.status==='setup'&&existingMatches.length===0){
+        competitionId=activeEdition.id;
+      }else if(activeEdition.status==='setup'&&existingMatches.length===2){
+        const recovered=await sb.from('cup_competitions').update({status:'drawn',drawn_at:new Date().toISOString()}).eq('id',activeEdition.id);
+        if(recovered.error)throw recovered.error;
+        toast('Sorteio anterior recuperado com sucesso.');
+        await loadAll();
+        return;
+      }else{
+        return toast('Já existe uma edição da Copa em andamento. Finalize-a antes de iniciar outra.');
+      }
+    }
+    if(!competitionId){
+      const values=cupPrizeValues();
+      const {data,error}=await sb.from('cup_competitions').insert({league_id:league.id,name:'Copa Master Liga 2.0',status:'setup',...values}).select('*').single();
+      if(error)throw error;
+      competitionId=data.id;
+    }
     const shuffled=[...eligible];
     for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-    const rows=[{competition_id:data.id,league_id:league.id,stage:'semifinal',match_number:1,home_club_id:shuffled[0].id,away_club_id:shuffled[1].id},{competition_id:data.id,league_id:league.id,stage:'semifinal',match_number:2,home_club_id:shuffled[2].id,away_club_id:shuffled[3].id}];
+    const rows=[
+      {competition_id:competitionId,league_id:league.id,stage:'semifinal',match_number:1,home_club_id:shuffled[0].id,away_club_id:shuffled[1].id},
+      {competition_id:competitionId,league_id:league.id,stage:'semifinal',match_number:2,home_club_id:shuffled[2].id,away_club_id:shuffled[3].id}
+    ];
     const ins=await sb.from('cup_matches').insert(rows);
     if(ins.error)throw ins.error;
-    const upd=await sb.from('cup_competitions').update({status:'drawn',drawn_at:new Date().toISOString()}).eq('id',data.id);
+    const upd=await sb.from('cup_competitions').update({status:'drawn',drawn_at:new Date().toISOString()}).eq('id',competitionId);
     if(upd.error)throw upd.error;
     toast('Sorteio realizado! Os confrontos foram definidos.');
     await loadAll();
