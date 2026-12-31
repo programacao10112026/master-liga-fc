@@ -1464,8 +1464,9 @@ td{border-bottom-color:rgba(145,180,222,.08)}
       <button class="btn secondary sm admin-only" id="cupSavePrizesBtn" onclick="saveCupPrizes()">Salvar premiações</button>
       <button class="btn gold admin-only" id="cupStartBtn" onclick="createCupAndDraw()">🎲 Criar Copa e sortear confrontos</button>
       <button class="btn secondary sm admin-only hidden" id="cupNewEditionBtn" onclick="createCupAndDraw()">＋ Nova edição e sorteio</button>
+      <button class="btn gold sm admin-only hidden" id="cupFinalizeBtn" onclick="retryCupFinalize()">💰 Concluir Copa e pagar premiações</button>
      </div>
-     <div class="cup-prize-note">Os valores são independentes das premiações do campeonato principal. A Copa possui artilharia e assistências próprias.</div>
+     <div class="cup-prize-note">Os valores são independentes das premiações do campeonato principal. Empates na artilharia ou nas assistências dividem igualmente o respectivo prêmio.</div>
     </div>
     <div class="cup-layout-grid">
      <div class="card cup-bracket-card">
@@ -5579,6 +5580,11 @@ function cupEligibleClubs(){
   return wanted.map(key=>clubs.find(c=>norm(c.name).includes(key))).filter(Boolean);
 }
 function cupClub(id){return clubs.find(c=>c.id===id)||null;}
+function cupIsGoalkeeper(player){
+  const pos=norm(player?.position||'');
+  return ['goleiro','goalkeeper','keeper','gk','gol'].includes(pos)||/(^|\\s)(gk|gol)(\\s|$)/.test(pos);
+}
+function cupOutfieldPlayers(clubId){return players.filter(p=>p.club_id===clubId&&!cupIsGoalkeeper(p));}
 function cupClubBadge(club){
   if(!club) return '<span class="cup-team-line"><b>A definir</b></span>';
   return '<span class="cup-team-line">'+(club.logo_url?'<img src="'+esc(club.logo_url)+'" alt="">':'<span class="crest">'+esc((club.name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(club.name)+'</b></span>';
@@ -5595,13 +5601,18 @@ function renderCupMatch(m){
   const home=cupClub(m.home_club_id),away=cupClub(m.away_club_id);
   const events=cupMatchEvents.filter(e=>e.match_id===m.id);
   const isAdminUser=isAdmin();
-  const playersFor=(clubId)=>players.filter(p=>p.club_id===clubId);
+  const playersFor=(clubId)=>cupOutfieldPlayers(clubId);
   const options=(clubId)=>'<option value="">Sem assistência</option>'+playersFor(clubId).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
   const scorerOptions=[...(home?playersFor(home.id):[]),...(away?playersFor(away.id):[])].map(p=>'<option value="'+p.id+'">'+esc(p.name)+' • '+esc(cupClub(p.club_id)?.name||'')+'</option>').join('');
-  const scoreControls=isAdminUser&&m.status!=='played'?'<div class="cup-match-controls"><input type="number" min="0" id="cupHomeScore_'+m.id+'" placeholder="Gols '+esc(home?.name||'Mandante')+'"><input type="number" min="0" id="cupAwayScore_'+m.id+'" placeholder="Gols '+esc(away?.name||'Visitante')+'"><select id="cupWinner_'+m.id+'"><option value="">Vencedor se empate (pênaltis)</option><option value="'+(home?.id||'')+'">'+esc(home?.name||'Mandante')+'</option><option value="'+(away?.id||'')+'">'+esc(away?.name||'Visitante')+'</option></select><button class="btn gold sm" onclick="saveCupResult(\''+m.id+'\')">Salvar resultado</button></div>':'';
-  const eventControls=isAdminUser&&home&&away?'<div class="cup-event-form"><select id="cupScorer_'+m.id+'"><option value="">Autor do gol</option>'+scorerOptions+'</select><select id="cupAssist_'+m.id+'">'+options(home.id)+options(away.id).replace('<option value="">Sem assistência</option>','')+'</select><button class="btn secondary sm" onclick="addCupGoal(\''+m.id+'\')">＋ Gol</button></div>':'';
-  return '<article class="cup-match"><div class="cup-match-head"><span>'+cupMatchTitle(m)+'</span><span class="tag '+(m.status==='played'?'green':'')+'">'+(m.status==='played'?'FINALIZADO':'AGUARDANDO')+'</span></div><div class="cup-match-teams">'+cupClubBadge(home)+(m.status==='played'?'<div class="cup-team-line"><b>PLACAR</b><strong>'+m.home_goals+' × '+m.away_goals+'</strong></div>':'<div class="cup-team-line"><b style="color:var(--muted);font-size:9px">VS</b></div>')+cupClubBadge(away)+'</div>'+(m.winner_club_id?'<small style="color:#e8ca86">Classificado: '+esc(cupClub(m.winner_club_id)?.name||'')+'</small>':'')+scoreControls+eventControls+(events.length?'<small style="color:var(--muted)">'+events.length+' gol(s) registrado(s)</small>':'')+'</article>';
+  const scoreControls=isAdminUser&&m.status!=='played'?'<div class="cup-match-controls"><input type="number" min="0" id="cupHomeScore_'+m.id+'" placeholder="Gols '+esc(home?.name||'Mandante')+'"><input type="number" min="0" id="cupAwayScore_'+m.id+'" placeholder="Gols '+esc(away?.name||'Visitante')+'"><select id="cupWinner_'+m.id+'"><option value="">Vencedor se empate (pênaltis)</option><option value="'+(home?.id||'')+'">'+esc(home?.name||'Mandante')+'</option><option value="'+(away?.id||'')+'">'+esc(away?.name||'Visitante')+'</option></select><button class="btn gold sm" onclick="saveCupResult(\\''+m.id+'\\')">Salvar resultado</button></div>':'';
+  const eventControls=isAdminUser&&home&&away&&m.status!=='played'?'<div class="cup-event-form"><select id="cupScorer_'+m.id+'"><option value="">Autor do gol</option>'+scorerOptions+'</select><select id="cupAssist_'+m.id+'">'+options(home.id)+options(away.id).replace('<option value="">Sem assistência</option>','')+'</select><button class="btn secondary sm" onclick="addCupGoal(\\''+m.id+'\\')">＋ Gol</button></div>':'';
+  const eventRows=events.map(e=>{
+    const scorer=players.find(p=>p.id===e.player_id),assist=e.assist_player_id?players.find(p=>p.id===e.assist_player_id):null;
+    return '<div class="cup-event-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-top:1px solid var(--border);font-size:11px"><span>⚽ '+esc(scorer?.name||'Jogador')+(assist?' <small style="color:var(--muted)">• Assist. '+esc(assist.name)+'</small>':' <small style="color:var(--muted)">• Sem assistência</small>')+'</span>'+(isAdminUser&&m.status!=='played'?'<button class="btn danger sm" onclick="removeCupGoal(\\''+e.id+'\\')">Remover</button>':'')+'</div>';
+  }).join('');
+  return '<article class="cup-match"><div class="cup-match-head"><span>'+cupMatchTitle(m)+'</span><span class="tag '+(m.status==='played'?'green':'')+'">'+(m.status==='played'?'FINALIZADO':'AGUARDANDO')+'</span></div><div class="cup-match-teams">'+cupClubBadge(home)+(m.status==='played'?'<div class="cup-team-line"><b>PLACAR</b><strong>'+m.home_goals+' × '+m.away_goals+'</strong></div>':'<div class="cup-team-line"><b style="color:var(--muted);font-size:9px">VS</b></div>')+cupClubBadge(away)+'</div>'+(m.winner_club_id?'<small style="color:#e8ca86">Classificado: '+esc(cupClub(m.winner_club_id)?.name||'')+'</small>':'')+scoreControls+eventControls+(eventRows?'<div class="cup-event-list">'+eventRows+'</div>':'')+'</article>';
 }
+
 function renderCup(){
   if(!$('cupBracket')) return;
   const cup=cupActive();
@@ -5613,6 +5624,9 @@ function renderCup(){
   const canStart=isAdmin()&&(!cup||cup.status==='completed');
   $('cupStartBtn')?.classList.toggle('hidden',!!cup||!isAdmin());
   $('cupNewEditionBtn')?.classList.toggle('hidden',!cup||cup.status!=='completed'||!isAdmin());
+  const activeCupMatches=cup?cupMatches.filter(m=>m.competition_id===cup.id):[];
+  const cupReadyToFinalize=activeCupMatches.length===4&&activeCupMatches.every(m=>m.status==='played');
+  $('cupFinalizeBtn')?.classList.toggle('hidden',!isAdmin()||!cup||cup.status==='completed'||!cupReadyToFinalize);
   $('cupSavePrizesBtn')?.classList.toggle('hidden',!isAdmin()||!cup||cup.status==='completed');
   $('cupStatusText').textContent=!cup?'AGUARDANDO O SORTEIO OFICIAL':cup.status==='completed'?'EDIÇÃO FINALIZADA':cup.status==='setup'?'PREPARAÇÃO DA COMPETIÇÃO':'COPA EM DISPUTA';
   $('cupStatusSub').textContent=!cup?'O ADM definirá as premiações e realizará o sorteio.':cup.status==='completed'?'Pódio registrado no Hall dos Campeões.':'Confrontos sorteados • resultados e estatísticas atualizados pela administração.';
@@ -5637,6 +5651,8 @@ function renderCup(){
 async function createCupAndDraw(){
   if(!isAdmin())return toast('Apenas o ADM pode iniciar a Copa.');
   return runLocked('cup-draw',async()=>{
+    const activeEdition=cupCompetitions.find(c=>c.status!=='completed');
+    if(activeEdition)return toast('Já existe uma edição da Copa em andamento. Finalize-a antes de iniciar outra.');
     const eligible=cupEligibleClubs();
     if(eligible.length!==4)return toast('Não foi possível localizar os quatro clubes oficiais. Confira os nomes cadastrados.');
     const values=cupPrizeValues();
@@ -5661,16 +5677,68 @@ async function saveCupPrizes(){
 }
 async function saveCupResult(matchId){
   if(!isAdmin())return toast('Apenas o ADM pode registrar resultados.');
-  const m=cupMatches.find(x=>x.id===matchId);if(!m)return;
-  const h=Number($('cupHomeScore_'+matchId)?.value),a=Number($('cupAwayScore_'+matchId)?.value);
-  if(!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0)return toast('Informe um placar válido.');
-  let winner=h>a?m.home_club_id:a>h?m.away_club_id:$('cupWinner_'+matchId)?.value;
-  if(h===a&&!winner)return toast('Em caso de empate, selecione o vencedor nos pênaltis.');
-  if(h===a&&winner!==m.home_club_id&&winner!==m.away_club_id)return toast('Selecione um dos clubes como vencedor.');
-  const {error}=await sb.from('cup_matches').update({home_goals:h,away_goals:a,winner_club_id:winner,status:'played',played_at:new Date().toISOString()}).eq('id',matchId);
-  if(error)return toast('Erro ao salvar resultado: '+error.message);
-  await advanceCup(cupActive().id);
-  await loadAll();
+  return runLocked('cup-result-'+matchId,async()=>{
+    const m=cupMatches.find(x=>x.id===matchId);if(!m)return;
+    if(m.status==='played')return toast('Esta partida já foi finalizada.');
+    const h=Number($('cupHomeScore_'+matchId)?.value),a=Number($('cupAwayScore_'+matchId)?.value);
+    if(!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0)return toast('Informe um placar válido.');
+    const events=cupMatchEvents.filter(e=>e.match_id===matchId);
+    const homeEvents=events.filter(e=>e.club_id===m.home_club_id).length;
+    const awayEvents=events.filter(e=>e.club_id===m.away_club_id).length;
+    if(homeEvents!==h||awayEvents!==a)return toast('Para validar a artilharia, registre todos os gols da partida antes de salvar o placar. Eventos cadastrados: '+homeEvents+' × '+awayEvents+'.');
+    let winner=h>a?m.home_club_id:a>h?m.away_club_id:$('cupWinner_'+matchId)?.value;
+    if(h===a&&!winner)return toast('Em caso de empate, selecione o vencedor nos pênaltis.');
+    if(h===a&&winner!==m.home_club_id&&winner!==m.away_club_id)return toast('Selecione um dos clubes como vencedor.');
+    const {error}=await sb.from('cup_matches').update({home_goals:h,away_goals:a,winner_club_id:winner,status:'played',played_at:new Date().toISOString()}).eq('id',matchId);
+    if(error)throw error;
+    await advanceCup(cupActive().id);
+    await loadAll();
+  });
+}
+
+async function postCupPrize(competitionId,clubId,amount,awardKey,label){
+  const value=Math.round(Number(amount||0)*100)/100;
+  if(!clubId||value<=0)return;
+  const marker='[SPONSOR_PAYOUT:CUP:'+competitionId+':'+awardKey+':'+clubId+']';
+  const {error}=await sb.rpc('post_ledger_entry',{
+    p_league_id:league.id,
+    p_season_id:season?.id||null,
+    p_club_id:clubId,
+    p_type:'income',
+    p_amount:value,
+    p_description:'Premiação Copa Master Liga 2.0 • '+label+' '+marker
+  });
+  if(error)throw error;
+}
+async function payCupPrizes(cup,final,third){
+  const runnerUp=final.home_club_id===final.winner_club_id?final.away_club_id:final.home_club_id;
+  const fourth=third.home_club_id===third.winner_club_id?third.away_club_id:third.home_club_id;
+  const placements=[
+    [final.winner_club_id,cup.prize_champion,'CHAMPION','Campeão'],
+    [runnerUp,cup.prize_runner_up,'RUNNER_UP','Vice-campeão'],
+    [third.winner_club_id,cup.prize_third,'THIRD','3º lugar'],
+    [fourth,cup.prize_fourth,'FOURTH','4º lugar']
+  ];
+  for(const [clubId,amount,key,label] of placements)await postCupPrize(cup.id,clubId,amount,key,label);
+  const {data:events,error}=await sb.from('cup_match_events').select('*').eq('competition_id',cup.id);
+  if(error)throw error;
+  const distributeIndividualPrize=async(field,amount,key,label)=>{
+    const prize=Number(amount||0);if(prize<=0)return;
+    const counts=new Map();
+    events.forEach(e=>{const playerId=e[field];if(playerId)counts.set(playerId,(counts.get(playerId)||0)+1);});
+    const top=Math.max(0,...counts.values());if(!top)return;
+    const winners=[...counts.entries()].filter(([,count])=>count===top).map(([playerId])=>playerId);
+    const clubAmounts=new Map();
+    winners.forEach(playerId=>{
+      const playerClubs=[...new Set(events.filter(e=>e[field]===playerId&&e.club_id).map(e=>e.club_id))];
+      if(!playerClubs.length)return;
+      const share=prize/winners.length/playerClubs.length;
+      playerClubs.forEach(clubId=>clubAmounts.set(clubId,(clubAmounts.get(clubId)||0)+share));
+    });
+    for(const [clubId,value] of clubAmounts)await postCupPrize(cup.id,clubId,value,key+':'+clubId,label);
+  };
+  await distributeIndividualPrize('player_id',cup.prize_scorer,'TOP_SCORER','Prêmio de artilheiro');
+  await distributeIndividualPrize('assist_player_id',cup.prize_assist,'TOP_ASSIST','Prêmio de líder de assistências');
 }
 async function advanceCup(competitionId){
   const {data,error}=await sb.from('cup_matches').select('*').eq('competition_id',competitionId);
@@ -5683,7 +5751,8 @@ async function advanceCup(competitionId){
       const losers=semis.map(m=>m.home_club_id===m.winner_club_id?m.away_club_id:m.home_club_id);
       const ins=await sb.from('cup_matches').insert([{competition_id:competitionId,league_id:league.id,stage:'final',match_number:1,home_club_id:winners[0],away_club_id:winners[1]},{competition_id:competitionId,league_id:league.id,stage:'third_place',match_number:1,home_club_id:losers[0],away_club_id:losers[1]}]);
       if(ins.error)throw ins.error;
-      await sb.from('cup_competitions').update({status:'in_progress'}).eq('id',competitionId);
+      const statusUpdate=await sb.from('cup_competitions').update({status:'in_progress'}).eq('id',competitionId);
+      if(statusUpdate.error)throw statusUpdate.error;
       toast('Semifinais concluídas! Final e disputa do terceiro lugar liberadas.');
     }
   }
@@ -5691,22 +5760,47 @@ async function advanceCup(competitionId){
   if(refreshed.error)throw refreshed.error;
   const final=refreshed.data.find(m=>m.stage==='final'),third=refreshed.data.find(m=>m.stage==='third_place');
   if(final?.status==='played'&&third?.status==='played'){
+    const {data:cup,error:cupError}=await sb.from('cup_competitions').select('*').eq('id',competitionId).single();
+    if(cupError)throw cupError;
+    await payCupPrizes(cup,final,third);
     const fourth=third.home_club_id===third.winner_club_id?third.away_club_id:third.home_club_id;
     const {error:doneError}=await sb.from('cup_competitions').update({status:'completed',champion_club_id:final.winner_club_id,runner_up_club_id:final.home_club_id===final.winner_club_id?final.away_club_id:final.home_club_id,third_place_club_id:third.winner_club_id,fourth_place_club_id:fourth,completed_at:new Date().toISOString()}).eq('id',competitionId);
     if(doneError)throw doneError;
-    toast('Copa encerrada! Campeão e pódio registrados no Hall dos Campeões.');
+    toast('Copa encerrada! Premiações pagas e pódio registrado no Hall dos Campeões.');
   }
 }
+async function retryCupFinalize(){
+  if(!isAdmin())return toast('Apenas o ADM pode concluir a Copa.');
+  const cup=cupActive();if(!cup)return;
+  return runLocked('cup-finalize-'+cup.id,async()=>{await advanceCup(cup.id);await loadAll();});
+}
+
 async function addCupGoal(matchId){
   if(!isAdmin())return toast('Apenas o ADM pode registrar gols e assistências.');
-  const m=cupMatches.find(x=>x.id===matchId);if(!m)return;
-  const playerId=$('cupScorer_'+matchId)?.value,assistId=$('cupAssist_'+matchId)?.value||null;
-  const scorer=players.find(p=>p.id===playerId);if(!scorer||![m.home_club_id,m.away_club_id].includes(scorer.club_id))return toast('Selecione um jogador de um dos clubes deste confronto.');
-  if(assistId){const assist=players.find(p=>p.id===assistId);if(!assist||assist.club_id!==scorer.club_id)return toast('A assistência deve ser de um jogador do mesmo clube do autor do gol.');}
-  const {error}=await sb.from('cup_match_events').insert({competition_id:m.competition_id,league_id:league.id,match_id:m.id,club_id:scorer.club_id,player_id:playerId,assist_player_id:assistId,event_type:'goal'});
-  if(error)return toast('Não foi possível registrar o gol: '+error.message);
-  toast('Gol e assistência registrados na estatística da Copa.');await loadAll();
+  return runLocked('cup-goal-'+matchId,async()=>{
+    const m=cupMatches.find(x=>x.id===matchId);if(!m)return;
+    if(m.status==='played')return toast('Não é possível alterar eventos de uma partida finalizada.');
+    const playerId=$('cupScorer_'+matchId)?.value,assistId=$('cupAssist_'+matchId)?.value||null;
+    const scorer=players.find(p=>p.id===playerId);
+    if(!scorer||![m.home_club_id,m.away_club_id].includes(scorer.club_id)||cupIsGoalkeeper(scorer))return toast('Selecione um jogador de linha de um dos clubes deste confronto.');
+    if(assistId){const assist=players.find(p=>p.id===assistId);if(!assist||assist.club_id!==scorer.club_id||cupIsGoalkeeper(assist))return toast('A assistência deve ser de um jogador de linha do mesmo clube do autor do gol.');}
+    const {error}=await sb.from('cup_match_events').insert({competition_id:m.competition_id,league_id:league.id,match_id:m.id,club_id:scorer.club_id,player_id:playerId,assist_player_id:assistId,event_type:'goal'});
+    if(error)throw error;
+    toast('Gol e assistência registrados na estatística da Copa.');await loadAll();
+  });
 }
+async function removeCupGoal(eventId){
+  if(!isAdmin())return toast('Apenas o ADM pode remover eventos.');
+  return runLocked('cup-goal-remove-'+eventId,async()=>{
+    const event=cupMatchEvents.find(e=>e.id===eventId);if(!event)return;
+    const match=cupMatches.find(m=>m.id===event.match_id);
+    if(match?.status==='played')return toast('A partida já foi finalizada; os eventos estão bloqueados.');
+    const {error}=await sb.from('cup_match_events').delete().eq('id',eventId);
+    if(error)throw error;
+    toast('Evento removido.');await loadAll();
+  });
+}
+
 
 
 function cupTrophyArtwork(){return '<svg viewBox="0 0 120 140" role="img" aria-label="Troféu dourado da Copa Master Liga"><defs><linearGradient id="cupGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff0b4"/><stop offset=".35" stop-color="#d6a94e"/><stop offset=".7" stop-color="#9c6b25"/><stop offset="1" stop-color="#f6d98a"/></linearGradient></defs><path d="M34 17h52v15c0 25-10 40-26 45C44 72 34 57 34 32V17Z" fill="url(#cupGold)" stroke="#f9e3a7" stroke-width="2"/><path d="M34 25H17v9c0 18 10 28 26 29M86 25h17v9c0 18-10 28-26 29" fill="none" stroke="url(#cupGold)" stroke-width="8" stroke-linecap="round"/><path d="M60 77v23M42 101h36l8 12H34l8-12Z" fill="url(#cupGold)" stroke="#f9e3a7" stroke-width="2"/><path d="M28 117h64v9H28z" fill="#9c6b25" stroke="#f9e3a7"/><path d="m60 29 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff3c8" opacity=".9"/></svg>';}
@@ -5714,8 +5808,12 @@ function renderCupHall(){
   const target=$('cupChampionsGallery');if(!target)return;
   const done=cupCompetitions.filter(x=>x.status==='completed'&&x.champion_club_id);
   $('cupChampionsCount').textContent=done.length+' '+(done.length===1?'título':'títulos');
-  target.innerHTML=done.length?done.map((cup,i)=>{const club=cupClub(cup.champion_club_id);return '<article class="cup-hall-card"><div class="cup-hall-season">COPA MASTER LIGA • EDIÇÃO '+(done.length-i)+'</div><div class="cup-hall-trophy">'+cupTrophyArtwork()+'</div><h3>'+esc(club?.name||'Clube campeão')+'</h3><p>CAMPEÃO • '+new Date(cup.completed_at||cup.created_at).toLocaleDateString('pt-BR')+'</p></article>';}).join(''):'<div class="empty cup-hall-empty">A primeira taça ainda está em disputa.</div>';
+  target.innerHTML=done.length?done.map((cup,i)=>{
+    const champion=cupClub(cup.champion_club_id),runner=cupClub(cup.runner_up_club_id),third=cupClub(cup.third_place_club_id),fourth=cupClub(cup.fourth_place_club_id);
+    return '<article class="cup-hall-card"><div class="cup-hall-season">COPA MASTER LIGA • EDIÇÃO '+(done.length-i)+'</div><div class="cup-hall-trophy">'+cupTrophyArtwork()+'</div><h3>'+esc(champion?.name||'Clube campeão')+'</h3><p>CAMPEÃO • '+new Date(cup.completed_at||cup.created_at).toLocaleDateString('pt-BR')+'</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;text-align:left;font-size:11px"><span>🥈 Vice: <b>'+esc(runner?.name||'—')+'</b></span><span>🥉 3º: <b>'+esc(third?.name||'—')+'</b></span><span>4º lugar: <b>'+esc(fourth?.name||'—')+'</b></span><span>Prêmios registrados</span></div></article>';
+  }).join(''):'<div class="empty cup-hall-empty">A primeira taça ainda está em disputa.</div>';
 }
+
 function renderChampionsGallery(){
   const gallery = $('championsGallery');
   const count = $('championsCount');
