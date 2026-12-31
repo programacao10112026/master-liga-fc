@@ -5699,14 +5699,12 @@ async function saveCupResult(matchId){
 async function postCupPrize(competitionId,clubId,amount,awardKey,label){
   const value=Math.round(Number(amount||0)*100)/100;
   if(!clubId||value<=0)return;
-  const marker='[SPONSOR_PAYOUT:CUP:'+competitionId+':'+awardKey+':'+clubId+']';
-  const {error}=await sb.rpc('post_ledger_entry',{
-    p_league_id:league.id,
-    p_season_id:season?.id||null,
+  const {error}=await sb.rpc('post_cup_prize',{
+    p_competition_id:competitionId,
     p_club_id:clubId,
-    p_type:'income',
     p_amount:value,
-    p_description:'Premiação Copa Master Liga 2.0 • '+label+' '+marker
+    p_award_key:awardKey,
+    p_award_label:label
   });
   if(error)throw error;
 }
