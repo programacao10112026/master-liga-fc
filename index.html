@@ -1252,6 +1252,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
  #transferWindowStatus.danger{border-color:rgba(255,90,90,.45);color:#ff9b9b;background:rgba(255,70,70,.10)}
  </style>
 <!-- MASTER-LIGA-BUILD-2027-01-02-COPA-VALORIZACAO -->
+<!-- MASTER-LIGA-NAV-FIX-2027-01-02 -->
 </head>
 <body>
 
@@ -1344,7 +1345,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
 
   <div id="leagueContent" class="hidden">
    <!-- INÍCIO & NOTÍCIAS AO VIVO -->
-   <section class="section ml-home" id="dashboard" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section ml-home" id="dashboard" aria-hidden="true">
     <div class="hero ml-hero">
      <div class="ml-hero-content">
       <div class="ml-kicker"><span class="ml-kicker-line"></span> THE LEAGUE • MATCHDAY EXPERIENCE</div>
@@ -1409,13 +1410,13 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- NOTÍCIAS AO VIVO COMPLETA -->
-   <section class="section" id="news" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="news" aria-hidden="true">
     <div class="cardhead"><div><h2>Plantão ao Vivo da Liga</h2><div class="sub">Gols, resultados, liderança, blindagens e transferências em tempo real.</div></div><button class="btn secondary sm" onclick="go('dashboard')">← Voltar</button></div>
     <div id="allNewsList"></div>
    </section>
 
    <!-- CLASSIFICAÇÃO, ARTILHARIA E ASSISTÊNCIAS -->
-   <section class="section" id="standings" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="standings" aria-hidden="true">
     <div class="tabs" id="standingsTabs">
      <button class="" onclick="setStandTab('table',this)">🏆 Tabela Geral</button>
      <button onclick="setStandTab('scorers',this)" class="">⚽ Artilharia</button>
@@ -1439,7 +1440,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- COPA MASTER LIGA -->
-   <section class="section" id="cups" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="cups" aria-hidden="true">
     <div class="cup-world-hero">
      <div class="cup-world-grid"></div><div class="cup-world-ball">⚽</div><div class="cup-world-trophy">🏆</div>
      <div class="cup-world-copy">
@@ -1488,7 +1489,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- HALL DOS CAMPEÕES -->
-   <section class="section" id="champions" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="champions" aria-hidden="true">
     <div class="champions-hero">
      <div class="champions-hero-art" aria-hidden="true">🏆</div>
      <div class="champions-hero-copy"><div class="champions-kicker">MASTER LIGA 2.0 • ETERNIZE SUA CONQUISTA</div><h2>HALL DOS CAMPEÕES</h2><p>Os clubes que fizeram história. Cada temporada deixa seu legado.</p></div>
@@ -1501,7 +1502,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- MERCADO DA BOLA -->
-   <section class="section" id="market" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="market" aria-hidden="true">
     <div class="cardhead">
      <div><h2>Mercado da Bola</h2><div class="sub">Salário (0,05% do passe), Multa rescisória (4x) e Blindagem (1:4).</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1538,7 +1539,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- CLUBES & ELENCOS -->
-   <section class="section" id="clubs" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="clubs" aria-hidden="true">
     <div class="cardhead"><div><h2>Clubes &amp; Elencos</h2><div class="sub">Gerencie caixa disponível, elenco e blindagem de atletas.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn cyan sm" id="myClubPhotosBtn" onclick="openMyClubSquadForPhotos()">📷 Fotos do Meu Elenco</button><button class="btn secondary sm" onclick="sincronizarRecalcularTodosCaixas()">🔄 Sincronizar / Recalcular Caixa</button><button class="btn sm" onclick="openClubModal()">+ Novo Clube</button></div></div>
     <div class="searchbar"><span>⌕</span><input id="clubSearch" type="search" placeholder="Buscar clube ou manager..." autocomplete="off" aria-label="Buscar clubes"></div>
     <div class="searchmeta" id="clubSearchMeta">10 de 10 clubes • Toque na imagem para ver o plantel por posição</div>
@@ -1546,7 +1547,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- JOGOS & RESULTADOS -->
-   <section class="section" id="matches" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="matches" aria-hidden="true">
     <div class="cardhead">
      <div><h2>Jogos &amp; Resultados</h2><div class="sub">Filtre por rodada, acompanhe os resultados e consulte gols, assistências e cartões.</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1571,7 +1572,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- FINANCEIRO -->
-   <section class="section" id="finance" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="finance" aria-hidden="true">
     <div class="card" style="margin-bottom:14px;padding:12px 14px">
      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <div>
@@ -1617,7 +1618,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- PATROCINADORES -->
-   <section class="section" id="sponsors" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="sponsors" aria-hidden="true">
     <div class="cardhead">
      <div><h2>Patrocinadores &amp; Metas da Temporada</h2><div class="sub">Cada clube pode escolher até <b>2 patrocinadores</b> durante a temporada. Novos contratos começam em <b>100% do valor-base</b>; na renovação, metas concluídas geram bônus (+5% ou +15%) e metas não concluídas reduzem o valor (-20%). Jogos, gols e assistências já registrados contam nas metas; contratos assinados ficam bloqueados até a próxima temporada.</div></div>
      <button class="btn gold sm" id="addSponsorBtn" onclick="openSponsorModal()">+ Novo Patrocinador</button>
@@ -1636,7 +1637,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- TEMPORADAS -->
-   <section class="section" id="seasons" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+   <section class="section" id="seasons" aria-hidden="true">
     <div class="cardhead">
      <div><h2>Temporadas &amp; Premiações</h2><div class="sub">Encerre a temporada para pagar prêmios e valorizar passes (+10%, +5%, +3%).</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1648,7 +1649,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    </section>
 
    <!-- PAINEL ADM -->
-   <section class="section active" id="admin" style="display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;">
+   <section class="section active" id="admin">
     <div class="grid content">
      <div class="card">
       <h2>⚙️ Valores Padrão &amp; Premiações (ADM)</h2>
