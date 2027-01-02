@@ -5584,6 +5584,8 @@ function renderCupMatch(m){
 function renderCup(){
   if(!$('cupBracket')) return;
   const cup=cupActive();
+  const scorerPercent=Number(cup?.scorer_market_value_percent??10);
+  const assistPercent=Number(cup?.assist_market_value_percent??5);
   const participants=cupEligibleClubs();
   $('cupParticipants').innerHTML=participants.map(club=>'<div class="cup-participant">'+(club.logo_url?'<img src="'+esc(club.logo_url)+'" alt="">':'<span class="crest">'+esc(club.name.slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(club.name)+'</b></div>').join('')||'<div class="empty">Os clubes participantes não foram localizados nesta liga.</div>';
   const prizeIds=['cupPrizeChampion','cupPrizeRunner','cupPrizeThird','cupPrizeFourth'];
