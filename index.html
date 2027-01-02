@@ -1253,6 +1253,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
  </style>
 <!-- MASTER-LIGA-BUILD-2027-01-02-COPA-VALORIZACAO -->
 <!-- MASTER-LIGA-NAV-FIX-2027-01-02 -->
+<!-- MASTER-LIGA-DEPLOY-2027-01-02-COPA-PERCENTUAL-SEM-DATAS -->
 </head>
 <body>
 
@@ -4885,8 +4886,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
 <div class="modalbg" id="matchModal"><div class="modal" style="width:min(540px,100%)"><h3>⚽ Placar &amp; Eventos da Partida</h3><input type="hidden" id="mEditId">
  <div class="scoreboard-box">
   <div class="sb-top-row" style="gap:8px;flex-wrap:wrap">
-   <label class="sb-round-pill">RODADA <input id="mRound" type="number" min="1" value="1" oninput="updateMatchModalRoundDateBadge()"></label>
-   <span class="tag gold hidden" id="mRoundDateBadge"></span>
+   <label class="sb-round-pill">RODADA <input id="mRound" type="number" min="1" value="1" ></label>
    <button type="button" class="btn secondary sm" onclick="swapMatchSides()" title="Inverter Mandante (Casa) e Visitante">⇄ Inverter Casa / Visitante</button>
   </div>
   <div class="sb-teams">
@@ -5644,8 +5644,8 @@ function renderCup(){
   ev.forEach(e=>{goals.set(e.player_id,(goals.get(e.player_id)||0)+1);if(e.assist_player_id)assists.set(e.assist_player_id,(assists.get(e.assist_player_id)||0)+1);});
   const ranking=(map)=>[...map.entries()].map(([id,n])=>({p:players.find(x=>x.id===id),n})).filter(x=>x.p).sort((a,b)=>b.n-a.n||a.p.name.localeCompare(b.p.name));
   const scorerRows=ranking(goals),assistRows=ranking(assists);
-  $('cupScorers').innerHTML=scorerRows.length?scorerRows.map((x,i)=>{const market=Math.max(0,Number(x.p.market_value)||0);const bonus=Math.round(market*0.10);return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' gol(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Valorização do prêmio: +10% • '+money(bonus)+' sobre '+money(market)+'</small></div>';}).join(''):'<div class="empty">Nenhum gol registrado nesta Copa.</div>';
-  $('cupAssists').innerHTML=assistRows.length?assistRows.map((x,i)=>{const market=Math.max(0,Number(x.p.market_value)||0);const bonus=Math.round(market*0.05);return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' assistência(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Valorização do prêmio: +5% • '+money(bonus)+' sobre '+money(market)+'</small></div>';}).join(''):'<div class="empty">Nenhuma assistência registrada nesta Copa.</div>';
+  $('cupScorers').innerHTML=scorerRows.length?scorerRows.map((x,i)=>{return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' gol(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Prêmio: valorização de +10% sobre o valor de mercado atual</small></div>';}).join(''):'<div class="empty">Nenhum gol registrado nesta Copa.</div>';
+  $('cupAssists').innerHTML=assistRows.length?assistRows.map((x,i)=>{return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' assistência(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Prêmio: valorização de +5% sobre o valor de mercado atual</small></div>';}).join(''):'<div class="empty">Nenhuma assistência registrada nesta Copa.</div>';
   $('cupScorerPrizeBadge').textContent='Valorização do valor de mercado: +10%';
   $('cupAssistPrizeBadge').textContent='Valorização do valor de mercado: +5%';
 }
