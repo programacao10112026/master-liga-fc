@@ -5739,8 +5739,6 @@ async function payCupPrizes(cup,final,third){
     [fourth,cup.prize_fourth,'FOURTH','4º lugar']
   ];
   for(const [clubId,amount,key,label] of placements)await postCupPrize(cup.id,clubId,amount,key,label);
-  const {data:events,error}=await sb.from('cup_match_events').select('*').eq('competition_id',cup.id);
-  if(error)throw error;
   const {data:appreciation,error:appreciationError}=await sb.rpc('apply_cup_market_appreciation',{p_competition_id:cup.id});
   if(appreciationError)throw appreciationError;
   if(appreciation?.already_applied)toast('Valorização dos atletas já havia sido aplicada nesta Copa.');
