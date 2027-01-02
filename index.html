@@ -1467,7 +1467,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
       <button class="btn secondary sm admin-only hidden" id="cupNewEditionBtn" onclick="createCupAndDraw()">＋ Nova edição e sorteio</button>
       <button class="btn gold sm admin-only hidden" id="cupFinalizeBtn" onclick="retryCupFinalize()">💰 Concluir Copa e pagar premiações</button>
      </div>
-     <div class="cup-prize-note">Premiações: campeão 50M, vice 25M, terceiro 10M e quarto 5M. Artilheiro recebe +10% e líder de assistências +5% no valor de mercado.</div>
+     <div class="cup-prize-note">Premiações: campeão 50M, vice 25M, terceiro 10M e quarto 5M. Artilheiro: valorização de +10% no valor de mercado. Líder de assistências: valorização de +5% no valor de mercado.</div>
     </div>
     <div class="cup-layout-grid">
      <div class="card cup-bracket-card">
@@ -5592,7 +5592,7 @@ function cupClubBadge(club){
 }
 function cupMoneyInput(id){return toMoneyInt($(id)?.value||0);}
 function cupPrizeValues(){
-  return {prize_champion:50000000,prize_runner_up:25000000,prize_third:10000000,prize_fourth:5000000,prize_scorer:0,prize_assist:0};
+  return {prize_champion:50000000,prize_runner_up:25000000,prize_third:10000000,prize_fourth:5000000};
 }
 function cupActive(){return cupCompetitions[0]||null;}
 function cupMatchTitle(m){
@@ -5646,8 +5646,8 @@ function renderCup(){
   const scorerRows=ranking(goals),assistRows=ranking(assists);
   $('cupScorers').innerHTML=scorerRows.length?scorerRows.map((x,i)=>'<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' gol(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small></div>').join(''):'<div class="empty">Nenhum gol registrado nesta Copa.</div>';
   $('cupAssists').innerHTML=assistRows.length?assistRows.map((x,i)=>'<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' assistência(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small></div>').join(''):'<div class="empty">Nenhuma assistência registrada nesta Copa.</div>';
-  $('cupScorerPrizeBadge').textContent='Valorização: +10% no passe';
-  $('cupAssistPrizeBadge').textContent='Valorização: +5% no passe';
+  $('cupScorerPrizeBadge').textContent='Valorização do valor de mercado: +10%';
+  $('cupAssistPrizeBadge').textContent='Valorização do valor de mercado: +5%';
 }
 async function createCupAndDraw(){
   if(!isAdmin())return toast('Apenas o ADM pode iniciar a Copa.');
@@ -5752,8 +5752,10 @@ async function payCupPrizes(cup,final,third){
       const current=Number(player.market_value)||0;
       const next=Math.round(current*(1+percent/100));
       const update={market_value:next,salary:Math.round(next*0.0005),release_clause:Math.round(next*4)};
-      const {error}=await sb.from('players').update(update).eq('id',playerId).eq('league_id',league.id);
+      const {data:updated,error}=await sb.from('players').update(update).eq('id',playerId).eq('league_id',league.id).select('id').maybeSingle();
       if(error)throw error;
+      if(!updated)throw new Error('Não foi possível atualizar o valor de mercado de '+player.name+'. Verifique as permissões do atleta.');
+      player.market_value=next;player.salary=update.salary;player.release_clause=update.release_clause;
     }
     toast(`${label}: ${winners.length} jogador(es) valorizado(s) em ${percent}%.`);
   };
