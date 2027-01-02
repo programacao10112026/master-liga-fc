@@ -1251,6 +1251,7 @@ td{border-bottom-color:rgba(145,180,222,.08)}
  <style>
  #transferWindowStatus.danger{border-color:rgba(255,90,90,.45);color:#ff9b9b;background:rgba(255,70,70,.10)}
  </style>
+<!-- MASTER-LIGA-BUILD-2027-01-02-COPA-VALORIZACAO -->
 </head>
 <body>
 
@@ -1502,9 +1503,8 @@ td{border-bottom-color:rgba(145,180,222,.08)}
    <!-- MERCADO DA BOLA -->
    <section class="section" id="market" aria-hidden="true" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
     <div class="cardhead">
-     <div><h2>Mercado da Bola</h2><div class="sub">Salário (0,05% do passe), Multa rescisória (4x), Blindagem (1:4) e Transfermarkt.</div></div>
+     <div><h2>Mercado da Bola</h2><div class="sub">Salário (0,05% do passe), Multa rescisória (4x) e Blindagem (1:4).</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn gold sm" id="tmSyncMktBtn" onclick="openTransfermarktModal()">📊 Atualizar Transfermarkt</button>
       <button class="btn secondary sm" onclick="openPlayerModal()">+ Jogador</button>
       <button class="btn sm hidden" id="marketOfferBtn" onclick="openOfferModal()">⇄ Propor Negócio</button>
      </div>
@@ -1674,7 +1674,6 @@ td{border-bottom-color:rgba(145,180,222,.08)}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
        <button class="btn secondary sm" onclick="copyInvite()">Copiar Convite</button>
        <button class="btn gold sm" onclick="downloadSelfHtml()">⬇️ Baixar index.html</button>
-       <button class="btn sm" onclick="openTransfermarktModal()">📊 Sincronizar Transfermarkt</button>
        
        
       </div>
@@ -5644,8 +5643,8 @@ function renderCup(){
   ev.forEach(e=>{goals.set(e.player_id,(goals.get(e.player_id)||0)+1);if(e.assist_player_id)assists.set(e.assist_player_id,(assists.get(e.assist_player_id)||0)+1);});
   const ranking=(map)=>[...map.entries()].map(([id,n])=>({p:players.find(x=>x.id===id),n})).filter(x=>x.p).sort((a,b)=>b.n-a.n||a.p.name.localeCompare(b.p.name));
   const scorerRows=ranking(goals),assistRows=ranking(assists);
-  $('cupScorers').innerHTML=scorerRows.length?scorerRows.map((x,i)=>'<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' gol(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small></div>').join(''):'<div class="empty">Nenhum gol registrado nesta Copa.</div>';
-  $('cupAssists').innerHTML=assistRows.length?assistRows.map((x,i)=>'<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' assistência(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small></div>').join(''):'<div class="empty">Nenhuma assistência registrada nesta Copa.</div>';
+  $('cupScorers').innerHTML=scorerRows.length?scorerRows.map((x,i)=>{const market=Math.max(0,Number(x.p.market_value)||0);const bonus=Math.round(market*0.10);return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' gol(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Valorização do prêmio: +10% • '+money(bonus)+' sobre '+money(market)+'</small></div>';}).join(''):'<div class="empty">Nenhum gol registrado nesta Copa.</div>';
+  $('cupAssists').innerHTML=assistRows.length?assistRows.map((x,i)=>{const market=Math.max(0,Number(x.p.market_value)||0);const bonus=Math.round(market*0.05);return '<div class="cup-rank-row"><span class="cup-rank-number">'+(i+1)+'</span><b>'+esc(x.p.name)+'</b><small>'+x.n+' assistência(s) • '+esc(cupClub(x.p.club_id)?.name||'')+'</small><small class="accent">Valorização do prêmio: +5% • '+money(bonus)+' sobre '+money(market)+'</small></div>';}).join(''):'<div class="empty">Nenhuma assistência registrada nesta Copa.</div>';
   $('cupScorerPrizeBadge').textContent='Valorização do valor de mercado: +10%';
   $('cupAssistPrizeBadge').textContent='Valorização do valor de mercado: +5%';
 }
@@ -6745,10 +6744,9 @@ function render(){
       const rDone = rMatches.filter(m => m.status === 'played' && m.home_goals !== null).length;
       bannerEl.classList.remove('hidden');
       bannerEl.innerHTML = `<div>
-          <b style="font-size:13px;color:#fff">📅 Rodada ${rNum} — ${rInfo ? `<span class="gold">${esc(rInfo.fullLabel)}</span>` : '<span class="sub">Data ainda não definida</span>'}</b>
+          <b style="font-size:13px;color:#fff">Rodada ${rNum} • ${rNum <= Math.ceil((clubs.length - 1) || 9) ? 'IDA' : 'VOLTA'}</b>
           <div class="sub">${rMatches.length} ${rMatches.length === 1 ? 'jogo' : 'jogos'} na rodada • ${rDone} realizado(s) • ${rMatches.length - rDone} pendente(s)</div>
-        </div>
-        ${isAdmin() ? `<button type="button" class="btn gold sm" onclick="openRoundDatesModal(${rNum})">✏️ ${rInfo ? 'Alterar Data' : 'Definir Data'}</button>` : ''}`;
+        </div>`;
     } else {
       bannerEl.classList.add('hidden');
       bannerEl.innerHTML = '';
