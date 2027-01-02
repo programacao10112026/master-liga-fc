@@ -5741,26 +5741,10 @@ async function payCupPrizes(cup,final,third){
   for(const [clubId,amount,key,label] of placements)await postCupPrize(cup.id,clubId,amount,key,label);
   const {data:events,error}=await sb.from('cup_match_events').select('*').eq('competition_id',cup.id);
   if(error)throw error;
-  const appreciateAwardWinner=async(field,percent,label)=>{
-    const counts=new Map();
-    events.forEach(e=>{const playerId=e[field];if(playerId)counts.set(playerId,(counts.get(playerId)||0)+1);});
-    const top=Math.max(0,...counts.values());if(!top)return;
-    const winners=[...counts.entries()].filter(([,count])=>count===top).map(([playerId])=>playerId);
-    for(const playerId of winners){
-      const player=players.find(p=>p.id===playerId);
-      if(!player)continue;
-      const current=Number(player.market_value)||0;
-      const next=Math.round(current*(1+percent/100));
-      const update={market_value:next,salary:Math.round(next*0.0005),release_clause:Math.round(next*4)};
-      const {data:updated,error}=await sb.from('players').update(update).eq('id',playerId).eq('league_id',league.id).select('id').maybeSingle();
-      if(error)throw error;
-      if(!updated)throw new Error('Não foi possível atualizar o valor de mercado de '+player.name+'. Verifique as permissões do atleta.');
-      player.market_value=next;player.salary=update.salary;player.release_clause=update.release_clause;
-    }
-    toast(`${label}: ${winners.length} jogador(es) valorizado(s) em ${percent}%.`);
-  };
-  await appreciateAwardWinner('player_id',10,'Artilheiro da Copa');
-  await appreciateAwardWinner('assist_player_id',5,'Líder de assistências da Copa');
+  const {data:appreciation,error:appreciationError}=await sb.rpc('apply_cup_market_appreciation',{p_competition_id:cup.id});
+  if(appreciationError)throw appreciationError;
+  if(appreciation?.already_applied)toast('Valorização dos atletas já havia sido aplicada nesta Copa.');
+  else toast('Valorização aplicada: artilheiro +10% e líder de assistências +5% sobre o valor de mercado.');
 }
 async function advanceCup(competitionId){
   const {data,error}=await sb.from('cup_matches').select('*').eq('competition_id',competitionId);
